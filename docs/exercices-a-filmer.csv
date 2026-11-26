@@ -1,0 +1,335 @@
+﻿Identifiant FitVisionAI;Nom FR;Nom EN;Nom ES;?quipement;Muscles principaux;Cat?gorie;Disponibilit?;Animation int?gr?e
+repdb:back-lever;Levier arrière;Back Lever;Back lever;pull_up_bar;erector_spinae, latissimus_dorsi;strength;G?n?rable;Non
+repdb:balance-dome-crunch;Balance de la croûte de dôme;Balance Dome Crunch;Crunch sobre Domo de Equilibrio;bosu_ball;rectus_abdominis;strength;G?n?rable;Non
+repdb:balance-dome-glute-bridge;Pont de Glute à Dôme d'équilibre;Balance Dome Glute Bridge;Puente de Glúteos sobre Domo de Equilibrio;bosu_ball;gluteus_maximus;strength;G?n?rable;Non
+repdb:balance-dome-plank;Planche à dos d'équilibre;Balance Dome Plank;Plancha sobre Domo de Equilibrio;bosu_ball;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:balance-dome-single-leg-stand;Balance Dôme Stand mono-leg;Balance Dome Single-Leg Stand;Equilibrio a Una Pierna sobre Domo de Equilibrio;bosu_ball;gastrocnemius, soleus;strength;G?n?rable;Non
+repdb:balance-dome-squat-hold;Solde dôme squat tenir;Balance Dome Squat Hold;Sentadilla Isométrica sobre Domo de Equilibrio;bosu_ball;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:balance-dome-stand;Balancer le stand du dôme;Balance Dome Stand;Postura sobre Domo de Equilibrio;bosu_ball;gastrocnemius, soleus;strength;G?n?rable;Non
+repdb:balance-dome-step-up;Solde Dôme Étape vers le haut;Balance Dome Step-Up;Step-Up sobre Domo de Equilibrio;bosu_ball;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:ball-pike;Poire à boules;Ball Pike;Pike con Pelota;stability_ball;obliques, rectus_abdominis;strength;G?n?rable;Non
+repdb:band-pull-apart;Bande tirer à l'écart;Band Pull Apart;Separación de Banda Elástica;resistance_band;posterior_deltoid;strength;G?n?rable;Non
+repdb:band-shoulder-external-rotation;Rotation externe de l'épaule de bande;Band Shoulder External Rotation;Rotación Externa de Hombro con Banda;resistance_band;infraspinatus_teres_minor;strength;G?n?rable;Non
+repdb:banded-clamshell;Clamshell bagué;Banded Clamshell;Almeja con Banda;loop_band;gluteus_medius;strength;G?n?rable;Non
+repdb:banded-fire-hydrant;Hydratant d'incendie bagué;Banded Fire Hydrant;Hidrante de Fuego con Banda;loop_band;gluteus_medius;strength;G?n?rable;Non
+repdb:banded-glute-bridge;Pont à gluten bagué;Banded Glute Bridge;Puente de Glúteos con Banda;loop_band;gluteus_maximus;strength;G?n?rable;Non
+repdb:banded-good-morning;Bonjour Bandé;Banded Good Morning;Buenos Días con Banda;loop_band;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:banded-hip-thrust;Thrust à la hanche bandée;Banded Hip Thrust;Empuje de Cadera con Banda;loop_band;gluteus_maximus;strength;G?n?rable;Non
+repdb:banded-lateral-walk;Promenade latérale baguée;Banded Lateral Walk;Caminata Lateral con Banda;loop_band;gluteus_medius;strength;G?n?rable;Non
+repdb:banded-overhead-press;Presse générale baguée;Banded Overhead Press;Press por Encima de la Cabeza con Banda;resistance_band;anterior_deltoid, triceps_brachii;strength;G?n?rable;Non
+repdb:banded-push-up;Poussée baguée;Banded Push-Up;Push-Up con Banda;resistance_band;pectoralis_major, triceps_brachii;strength;G?n?rable;Non
+repdb:banded-romanian-deadlift;Élevage à bandes de Roumains;Banded Romanian Deadlift;Peso Muerto Rumano con Banda;loop_band;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:banded-standing-hip-abduction;Enlèvement de la hanche debout bagué;Banded Standing Hip Abduction;Abducción de Cadera de Pie con Banda;loop_band;gluteus_medius;strength;G?n?rable;Non
+repdb:banded-standing-hip-adduction;Adduction de la hanche debout bandée;Banded Standing Hip Adduction;Aducción de Cadera de Pie con Banda;loop_band;adductors;strength;G?n?rable;Non
+repdb:banded-standing-curl;Courroie de jambe debout baguée;Banded Standing Leg Curl;Curl de Pierna de Pie con Banda;loop_band;hamstrings;strength;G?n?rable;Non
+repdb:banded-standing-row;Ligne baguée debout;Banded Standing Row;Remo de Pie con Banda;resistance_band;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:banded-sumo-walk;Promenade de Sumo bagué;Banded Sumo Walk;Caminata Sumo con Banda;loop_band;gluteus_maximus, gluteus_medius;strength;G?n?rable;Non
+repdb:banded-terminal-knee-extension;Extension du genou du terminal bagué;Banded Terminal Knee Extension;Extensión Terminal de Rodilla con Banda;loop_band;quadriceps;strength;G?n?rable;Non
+repdb:hip-thrust;Poussée de la hanche de la barelle;Barbell Hip Thrust;Hip thrust con barra;barbell;gluteus_maximus, gluteus_medius;strength;G?n?rable;Non
+repdb:barbell-isometric-squat-hold;Maintenance de l'esquat isométrique de Barbell;Barbell Isometric Squat Hold;Sentadilla Isométrica con Barra;barbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:ohp;Barbell Overhead Presse;Barbell Overhead Press;Press Militar con Barra;barbell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:barbell-zercher-hold;Barbell Zercher Hold;Barbell Zercher Hold;Sostén Zercher con Barra;barbell;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:barbell-zercher-squat-hold;Barbell Zercher Squat Hold;Barbell Zercher Squat Hold;Sentadilla Zercher Isométrica;barbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:bear-plank-hold;Maintenance de la planche d'ours;Bear Plank Hold;Plancha del Oso Isométrica;Poids du corps;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:behind-the-back-barbell-shrug;Derrière le dos Barbell Shrug;Behind the Back Barbell Shrug;Encogimiento de Hombros con Barra Detrás de la Espalda;barbell;trapezius;strength;G?n?rable;Non
+repdb:behind-the-neck-lat-pulldown;Derrière le cou Lat Pulldown;Behind-the-Neck Lat Pulldown;Jalón al Cuello Detrás de la Cabeza;lat_pulldown_machine;latissimus_dorsi;strength;G?n?rable;Non
+repdb:behind-the-neck-pull-ups;Derrière le cou Tir-up;Behind-the-Neck Pull-Up;Dominada tras nuca;pull_up_bar;latissimus_dorsi;strength;G?n?rable;Non
+repdb:bench-decline-plank-hold;Décrochage du banc;Bench Decline Plank Hold;Plancha Declinada en Banco Isométrica;Poids du corps;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:bench-hollow-hold;Banc Hollow Hollow Hold;Bench Hollow Hold;Mantenimiento del Cuerpo Hueco en Banco;flat_bench;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:bench-pull;Tir sur banc;Bench Pull;Remo en Banco;barbell;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:bent-knee-copenhagen-raises;Bent-Knee Copenhague élève;Bent-Knee Copenhagen Raises;Elevaciones en Plancha Copenhague con Rodilla Flexionada;flat_bench;adductors, obliques;strength;G?n?rable;Non
+repdb:bent-over-ez-bar-row;Ligne Bent-over EZ-Bar;Bent-Over EZ-Bar Row;Remo con Barra Z Inclinado;ez_bar;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:bicycle-crunch;Croûte à vélo;Bicycle Crunch;Crunch de Bicicleta;Poids du corps;obliques, rectus_abdominis;strength;G?n?rable;Non
+repdb:wrist-curl;Curl de poignet bilatéral Dumbbell;Bilateral Dumbbell Wrist Curl;Curl de Muñeca con Mancuernas Bilateral;dumbbell;forearm_flexors;strength;G?n?rable;Non
+repdb:bird-dog;Chien-Oiseau;Bird-Dog;Bird-Dog;Poids du corps;erector_spinae, transverse_abdominis;strength;G?n?rable;Non
+repdb:boat-pose;Pose de bateau;Boat Pose;Postura del Barco;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:bodyweight-good-morning;Poids Bonjour;Bodyweight Good Morning;Buenos Días con Peso Corporal;Poids du corps;erector_spinae, hamstrings;strength;G?n?rable;Non
+repdb:bodyweight-lateral-raise;Augmentation latérale du poids corporel;Bodyweight Lateral Raise;Elevación Lateral con Peso Corporal;Poids du corps;lateral_deltoid;strength;G?n?rable;Non
+repdb:bodyweight-overhead-press;Pression tête-à-tête du poids corporel;Bodyweight Overhead Press;Press por Encima de la Cabeza con Peso Corporal;Poids du corps;anterior_deltoid, triceps_brachii;strength;G?n?rable;Non
+repdb:bodyweight-reverse-lunge;Poids corporel Lunge inversé;Bodyweight Reverse Lunge;Zancada Inversa con Peso Corporal;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:bodyweight-squat;Squat au poids du corps;Bodyweight Squat;Sentadilla con Peso Corporal;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:bow-pose;Pose de l'intestin;Bow Pose;Postura del Arco;Poids du corps;erector_spinae, gluteus_maximus;strength;G?n?rable;Non
+repdb:box-squat;Boîte squat;Box Squat;Sentadilla en Caja;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:cable-bent-over-row;Cable Bent-Over Row;Cable Bent-Over Row;Remo Inclinado con Cable;cable;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:cable-chest-press;Presse-câble;Cable Chest Press;Press de Pecho con Cable;cable;pectoralis_major;strength;G?n?rable;Non
+repdb:face-pull;Tir à la face du câble;Cable Face Pull;Face Pull en Polea;cable;posterior_deltoid, rhomboids;strength;G?n?rable;Non
+repdb:cable-fly;Vol du câble;Cable Fly;Aperturas con Cable;cable;pectoralis_major;strength;G?n?rable;Non
+repdb:cable-kickback;Glute de câble Kickback;Cable Glute Kickback;Patada Trasera de Glúteos en Cable;cable;gluteus_maximus;strength;G?n?rable;Non
+repdb:cable-pallof-press;Presse à câble;Cable Pallof Press;Press Pallof en Polea;cable;obliques, transverse_abdominis;strength;G?n?rable;Non
+repdb:cable-reverse-fly;Vol du câble vers l'arrière;Cable Reverse Fly;Apertura Inversa con Cable;cable;posterior_deltoid;strength;G?n?rable;Non
+repdb:calf-raise-hold;Maintenance de l'élévation du calf;Calf Raise Hold;Elevación de Talones Isométrica;Poids du corps;gastrocnemius;strength;G?n?rable;Non
+repdb:captains-chair-knee-raise;La chaise du capitaine est levée.;Captain's Chair Knee Raise;Elevación de Rodillas en Silla Romana;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:chair-pose;Président Pose;Chair Pose;Postura de la Silla;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:chest-supported-db-row;Ligne d'étreinte soutenue par la poitrine;Chest-Supported Dumbbell Row;Remo con Mancuernas con Apoyo en el Pecho;dumbbell;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:chest-supported-kettlebell-row;Ligne de kettlebell soutenue par la poitrine;Chest-Supported Kettlebell Row;Remo con Kettlebell Apoyado en el Pecho;kettlebell;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:chest-supported-machine-row;Ligne de machine à support de poitrine;Chest-Supported Machine Row;Remo en Máquina con Apoyo en el Pecho;seated_row_machine;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:chest-supported-smith-machine-row;Chemin de machine Smith avec appui thoracique;Chest-Supported Smith Machine Row;Remo con Apoyo en el Pecho en Máquina Smith;smith_machine;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:chin-tuck-hold;Chin Tuck Hold;Chin Tuck Hold;Retracción de Mentón Sostenida;Poids du corps;trapezius;strength;G?n?rable;Non
+repdb:clamshells;Coquilles;Clamshells;Almejas;Poids du corps;abductors, gluteus_medius;strength;G?n?rable;Non
+repdb:close-grip-lat-pulldown;Fermez la poignée Lat Pulldown;Close Grip Lat Pulldown;Jalón al Pecho con Agarre Cerrado;cable;latissimus_dorsi;strength;G?n?rable;Non
+repdb:close-grip-pull-ups;Tirs à la pince;Close-Grip Pull-Ups;Dominadas con Agarre Cerrado;pull_up_bar;biceps_brachii, latissimus_dorsi;strength;G?n?rable;Non
+repdb:close-stance-leg-press;Appuyez sur le pied de fermeture;Close-Stance Leg Press;Prensa de piernas con postura cerrada;leg_press;quadriceps;strength;G?n?rable;Non
+repdb:commando-pull-up;Commando Pull-Up;Commando Pull-Up;Dominada Commando;pull_up_bar;biceps_brachii, latissimus_dorsi;strength;G?n?rable;Non
+repdb:copenhagen-plank;Planche de Copenhague;Copenhagen Plank;Plancha Copenhague;flat_bench;adductors, obliques;strength;G?n?rable;Non
+repdb:copenhagen-plank-raises;La Planche de Copenhague s'élève;Copenhagen Plank Raises;Elevaciones en Plancha Copenhague;flat_bench;adductors, obliques;strength;G?n?rable;Non
+repdb:cossack-squat;Squat de cosaque;Cossack Squat;Sentadilla cosaca;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:crab-dips;Dips de crabe;Crab Dips;Fondos de Cangrejo;Poids du corps;triceps_brachii;strength;G?n?rable;Non
+repdb:crescent-lunge;Crescent Lunge;Crescent Lunge;Zancada Alta;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:crow-pose;Pose de crow;Crow Pose;Postura del Cuervo;Poids du corps;anterior_deltoid, triceps_brachii;strength;G?n?rable;Non
+repdb:dancer-pose;Danseuse Pose;Dancer Pose;Postura del Bailarín;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:dead-hang;Accroche-toi;Dead Hang;Colgado Pasivo;pull_up_bar;forearm_flexors;strength;G?n?rable;Non
+repdb:decline-bench-press-ez-bar;Baisser la pression du banc EZ-Bar;Decline EZ-Bar Bench Press;Press de Banca Declinado con Barra Z;ez_bar;pectoralis_major;strength;G?n?rable;Non
+repdb:deep-squat-hold;Maintenance de l'esquat profond;Deep Squat Hold;Sentadilla Profunda Isométrica;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:deficit-deadlift;Déficit Dépassement;Deficit Deadlift;Peso Muerto en Déficit;barbell;erector_spinae, gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:deficit-push-ups;Défaut: Pousser vers le haut;Deficit Push Ups;Flexiones en Déficit;Poids du corps;pectoralis_major;strength;G?n?rable;Non
+repdb:dolphin-pose;Pose de dauphin;Dolphin Pose;Postura del Delfín;Poids du corps;anterior_deltoid, trapezius;strength;G?n?rable;Non
+repdb:double-db-kickstand-deadlift;Double Dumbbell Kickstand Deadlift;Double Dumbbell Kickstand Deadlift;Peso Muerto Kickstand con Doble Mancuerna;dumbbell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:double-db-overhead-carry;Double porte-monnaie;Double Dumbbell Overhead Carry;Paseo con Dos Mancuernas sobre la Cabeza;dumbbell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:double-kettlebell-bicep-curl;Double tour de biceps de kettlebell;Double Kettlebell Bicep Curl;Curl de Bíceps con Dos Pesas Rusas;kettlebell;biceps_brachii;strength;G?n?rable;Non
+repdb:double-kettlebell-clean-and-press;Double Kettlebell Clean et appuyez sur;Double Kettlebell Clean and Press;Clean and press con doble kettlebell;kettlebell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:double-kettlebell-overhead-carry;Double porte-béton avant tête;Double Kettlebell Overhead Carry;Paseo con Dos Kettlebells sobre la Cabeza;kettlebell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:double-kettlebell-overhead-press;Double pression de tête de kettlebell;Double Kettlebell Overhead Press;Press por Encima de la Cabeza con Dos Pesas Rusas;kettlebell;anterior_deltoid, triceps_brachii;strength;G?n?rable;Non
+repdb:double-kettlebell-rear-delt-row;Ligne de délât arrière double de type Kettlebell;Double Kettlebell Rear Delt Row;Remo con Dos Pesas Rusas para Deltoides Posterior;kettlebell;posterior_deltoid, rhomboids;strength;G?n?rable;Non
+repdb:downward-dog-knee-tuck;Bouchée de genou de chien vers le bas;Downward Dog Knee Tuck;Rodilla al Pecho en Perro Boca Abajo;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:downward-dog-to-knee-drive;Chien vers le bas à la promenade du genou;Downward Dog to Knee Drive;Rodilla al Codo desde Perro de Tres Patas;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:downward-dog-to-plank;Chien vers le bas à la planche;Downward Dog to Plank;Perro Boca Abajo a Plancha;Poids du corps;anterior_deltoid, rectus_abdominis;strength;G?n?rable;Non
+repdb:downward-dog-to-upward-dog;Chien vers le bas jusqu'au chien vers le haut;Downward Dog to Upward Dog;Perro Boca Abajo a Perro Boca Arriba;Poids du corps;anterior_deltoid, erector_spinae;strength;G?n?rable;Non
+repdb:dragon-flag;Drapeau Dragon;Dragon Flag;Dragon Flag;Poids du corps;rectus_abdominis;strength;G?n?rable;Non
+repdb:dumbbell-bench-pull;Pull de banc d'étrave;Dumbbell Bench Pull;Remo en Banco con Mancuernas;dumbbell;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:dumbbell-curl-and-press;Curl et presse;Dumbbell Curl and Press;Curl y Press con Mancuernas;dumbbell;anterior_deltoid, biceps_brachii;strength;G?n?rable;Non
+repdb:dumbbell-face-pull;Tir à la tête d'un écureuil;Dumbbell Face Pull;Face Pull con Mancuernas;dumbbell;posterior_deltoid, rhomboids;strength;G?n?rable;Non
+repdb:dumbbell-floor-press;Presse au sol pour les dumbbells;Dumbbell Floor Press;Press de Suelo con Mancuernas;dumbbell;pectoralis_major;strength;G?n?rable;Non
+repdb:dumbbell-front-squat;Squat frontal douillet;Dumbbell Front Squat;Sentadilla Frontal con Mancuernas;dumbbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:dumbbell-hip-thrust;Poussée de la hanche;Dumbbell Hip Thrust;Empuje de Cadera con Mancuerna;dumbbell;gluteus_maximus;strength;G?n?rable;Non
+repdb:db-kickstand-deadlift;Dumbbell Kickstand Deadlift;Dumbbell Kickstand Deadlift;Peso Muerto Kickstand con Mancuerna;dumbbell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:dumbbell-pistol-squat;Squat de pistol d'Embbell;Dumbbell Pistol Squat;Sentadilla Pistola con Mancuerna;dumbbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:dumbbell-shoulder-press;Poudre d'épaule;Dumbbell Shoulder Press;Press de Hombros con Mancuernas;dumbbell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:db-skull-crusher;Crâne d'écume;Dumbbell Skull Crusher;Skull Crusher con Mancuernas;dumbbell;triceps_brachii;strength;G?n?rable;Non
+repdb:db-somersault-squat;Squat de Somersault;Dumbbell Somersault Squat;Sentadilla Somersault con Mancuerna;dumbbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:dumbbell-split-squat;Squat de division d'étrangleur;Dumbbell Split Squat;Sentadilla en Postura Dividida con Mancuernas;dumbbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:db-step-up-to-balance;Étape de mise en balance;Dumbbell Step-Up to Balance;Step-Up con Equilibrio y Mancuernas;dumbbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:db-sumo-squat;Squat de Sumo Dumbbell;Dumbbell Sumo Squat;Sentadilla Sumo con Mancuerna;dumbbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:db-svend-press;Presse à écaille;Dumbbell Svend Press;Press Svend con Mancuernas;dumbbell;pectoralis_major;strength;G?n?rable;Non
+repdb:dumbbell-tricep-extension;Extension de Tricep pour les embrouilleurs;Dumbbell Tricep Extension;Extensión de Tríceps con Mancuerna;dumbbell;triceps_brachii;strength;G?n?rable;Non
+repdb:dumbbell-windmill;Moulin à vent Dumbbell;Dumbbell Windmill;Molino con Mancuerna;dumbbell;lateral_deltoid, obliques;strength;G?n?rable;Non
+repdb:eagle-pose;Pose d'aigle;Eagle Pose;Postura del Águila;Poids du corps;gluteus_medius, quadriceps;strength;G?n?rable;Non
+repdb:extended-side-angle;Pose latérale prolongée;Extended Side Angle Pose;Ángulo Lateral Extendido;Poids du corps;obliques, quadriceps;strength;G?n?rable;Non
+repdb:ez-bar-pullover;Pull-over EZ Bar;EZ Bar Pullover;Pullover con Barra EZ;ez_bar;latissimus_dorsi, pectoralis_major;strength;G?n?rable;Non
+repdb:ez-bar-bench-press;Presse EZ-Bar Bench;EZ-Bar Bench Press;Press de Banca con Barra Z;ez_bar;pectoralis_major;strength;G?n?rable;Non
+repdb:ez-bar-front-raise;Élevée avant EZ-Bar;EZ-Bar Front Raise;Elevación Frontal con Barra Z;ez_bar;anterior_deltoid;strength;G?n?rable;Non
+repdb:ez-bar-lying-tricep-extension;Extension des triceps de liaison EZ-Bar;EZ-Bar Lying Triceps Extension;Extensión de Tríceps Tumbado con Barra Z;ez_bar;triceps_brachii;strength;G?n?rable;Non
+repdb:ez-bar-romanian-deadlift;EZ-Bar Romanian Deadlift;EZ-Bar Romanian Deadlift;Peso Muerto Rumano con Barra Z;ez_bar;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:ez-bar-shrug;EZ-Bar Shrug;EZ-Bar Shrug;Encogimiento de Hombros con Barra Z;ez_bar;trapezius;strength;G?n?rable;Non
+repdb:ez-bar-upright-row;EZ-Bar ligne droite;EZ-Bar Upright Row;Remo al Mentón con Barra Z;ez_bar;lateral_deltoid, trapezius;strength;G?n?rable;Non
+repdb:ez-bar-wrist-curl;Courbe de poignet EZ-Bar;EZ-Bar Wrist Curl;Curl de Muñeca con Barra Z;ez_bar;forearm_flexors;strength;G?n?rable;Non
+repdb:fire-hydrant;Hydratant d'incendie;Fire Hydrant;Hidrante de Fuego;Poids du corps;abductors, gluteus_medius;strength;G?n?rable;Non
+repdb:flexed-arm-hang;Accroche-bras flexible;Flexed Arm Hang;Colgado con Brazos Flexionados;pull_up_bar;biceps_brachii, latissimus_dorsi;strength;G?n?rable;Non
+repdb:floor-ez-bar-press;Presse EZ-Bar au sol;Floor EZ-Bar Press;Press en Suelo con Barra Z;ez_bar;pectoralis_major;strength;G?n?rable;Non
+repdb:floor-kettlebell-pullover;Étage de kettlebell Pullover;Floor Kettlebell Pullover;Pullover con Pesa Rusa en Suelo;kettlebell;latissimus_dorsi, pectoralis_major;strength;G?n?rable;Non
+repdb:floor-press;Appuyez sur le plancher;Floor Press;Press en Suelo;barbell;pectoralis_major;strength;G?n?rable;Non
+repdb:flutter-kicks;Coups de fouet;Flutter Kicks;Flutter Kicks;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:glute-bridge;Pont à gluten;Glute Bridge;Puente de Glúteos;Poids du corps;gluteus_maximus;strength;G?n?rable;Non
+repdb:glute-kickback;Glute Kickback;Glute Kickback;Patada de Glúteo;Poids du corps;gluteus_maximus;strength;G?n?rable;Non
+repdb:half-moon-pose;Pose de demi-lune;Half Moon Pose;Postura de la Media Luna;Poids du corps;gluteus_medius, obliques;strength;G?n?rable;Non
+repdb:handstand-hold;Mains de maintien;Handstand Hold;Pino Isométrico;Poids du corps;anterior_deltoid, triceps_brachii;strength;G?n?rable;Non
+repdb:hanging-knee-raise;Levez le genou suspendu;Hanging Knee Raise;Elevación de Rodillas Colgado;pull_up_bar;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:hanging-l-sit;Suspension de L-Sit;Hanging L-Sit;L-Sit Colgado;pull_up_bar;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:hanging-tuck-hold;Suspendre la prise;Hanging Tuck Hold;Encogimiento de Rodillas Colgado Isométrico;pull_up_bar;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:heel-elevated-squat;Squat sur talons;Heel-Elevated Squat;Sentadilla con Talones Elevados;barbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:heel-to-toe-walk;Marche du talon aux orteils;Heel-to-Toe Walk;Marcha en Tándem;Poids du corps;gluteus_medius, soleus;strength;G?n?rable;Non
+repdb:high-plank;Planche haute;High Plank;Plancha Alta;Poids du corps;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:high-foot-leg-press;Presse à jambe haute en pointe;High-Foot Leg Press;Prensa de piernas con pies altos;leg_press;gluteus_maximus;strength;G?n?rable;Non
+repdb:hollow-body-hold;Maintenance du corps creux;Hollow Body Hold;Mantenimiento del Cuerpo Hueco;Poids du corps;rectus_abdominis;strength;G?n?rable;Non
+repdb:horizontal-leg-press;Pression horizontale sur la jambe;Horizontal Leg Press;Prensa de piernas horizontal;leg_press;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:human-flag;Drapeau humain;Human Flag;Human Flag;pull_up_bar;latissimus_dorsi, obliques;strength;G?n?rable;Non
+repdb:hyperextension-hold-bench;Support de banc d'hyperextension;Hyperextension Bench Hold;Hiperextensión en Banco Isométrica;Poids du corps;erector_spinae, gluteus_maximus;strength;G?n?rable;Non
+repdb:incline-db-press;Incline Dumbbell Press;Incline Dumbbell Press;Press con mancuernas en banco inclinado;dumbbell;pectoralis_major;strength;G?n?rable;Non
+repdb:incline-bench-ez-bar-press;Incline EZ-Bar Bench Press;Incline EZ-Bar Bench Press;Press en banco inclinado con barra Z;ez_bar;pectoralis_major;strength;G?n?rable;Non
+repdb:incline-plank-hold;Maintenance de la planche incline;Incline Plank Hold;Plancha Inclinada Isométrica;flat_bench;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:isometric-neck-side;Flexion latérale du cou isométrique;Isometric Neck Lateral Flexion;Flexión Lateral Isométrica de Cuello;Poids du corps;trapezius;strength;G?n?rable;Non
+repdb:isometric-split-squat;Squat isométrique de fractionnement;Isometric Split Squat;Sentadilla en Tijera Isométrica;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:jefferson-curl;Jefferson Curl;Jefferson Curl;Jefferson curl;dumbbell;erector_spinae, hamstrings;strength;G?n?rable;Non
+repdb:kettlebell-bottoms-up-hold;Maintenance de fond de kettlebell;Kettlebell Bottoms-Up Hold;Sostén con Pesa Rusa Boca Abajo;kettlebell;anterior_deltoid, forearm_flexors;strength;G?n?rable;Non
+repdb:kettlebell-bulgarian-split-squat;Kettlebell Bulgarian Split Squat;Kettlebell Bulgarian Split Squat;Sentadilla Búlgara con Kettlebell;kettlebell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-close-grip-floor-press;Kettlebell Close-Grip Floor Press;Kettlebell Close-Grip Floor Press;Press de Suelo con Agarre Cerrado con Pesa Rusa;kettlebell;triceps_brachii;strength;G?n?rable;Non
+repdb:kettlebell-concentration-curl;Courroie de concentration de Kettlebell;Kettlebell Concentration Curl;Curl de concentración con kettlebell;kettlebell;biceps_brachii;strength;G?n?rable;Non
+repdb:kettlebell-curl;Courroie de la clochette;Kettlebell Curl;Curl con Pesa Rusa;kettlebell;biceps_brachii;strength;G?n?rable;Non
+repdb:kettlebell-curl-iso-hold;Kettlebell Curl Iso Hold;Kettlebell Curl Iso Hold;Curl con Pesa Rusa Isométrico;kettlebell;biceps_brachii, brachialis;strength;G?n?rable;Non
+repdb:kettlebell-deadlift;Kettlebell Deadlift;Kettlebell Deadlift;Peso muerto con pesa rusa;kettlebell;erector_spinae, gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:kettlebell-farmers-walk;Marche des fermiers de Kettlebell;Kettlebell Farmer's Walk;Paseo del Granjero con Pesa Rusa;kettlebell;forearm_flexors, trapezius;strength;G?n?rable;Non
+repdb:kettlebell-floor-press;Presse au sol Kettlebell;Kettlebell Floor Press;Press de suelo con pesas rusas;kettlebell;pectoralis_major;strength;G?n?rable;Non
+repdb:kettlebell-goblet-lunge;Lunge de Goblet de Kettlebell;Kettlebell Goblet Lunge;Zancada Goblet con Kettlebell;kettlebell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-halo;Halo de Kettlebell;Kettlebell Halo;Halo con pesa rusa;kettlebell;lateral_deltoid;strength;G?n?rable;Non
+repdb:kettlebell-hammer-curl;Bouchon de marteau de cloche;Kettlebell Hammer Curl;Curl martillo con pesa rusa;kettlebell;biceps_brachii, brachialis;strength;G?n?rable;Non
+repdb:kettlebell-hip-thrust;Poussée de la hanche de Kettlebell;Kettlebell Hip Thrust;Empuje de Cadera con Kettlebell;kettlebell;gluteus_maximus;strength;G?n?rable;Non
+repdb:kettlebell-kickstand-deadlift;Kettlebell Kickstand Deadlift;Kettlebell Kickstand Deadlift;Peso Muerto Kickstand con Kettlebell;kettlebell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:kettlebell-lunge-press;Presse à lunette de Kettlebell;Kettlebell Lunge Press;Zancada con press de pesa rusa;kettlebell;anterior_deltoid, gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-offset-reverse-lunge-and-press;Kettlebell Offset Lunge inverse et appuyez sur;Kettlebell Offset Reverse Lunge and Press;Zancada inversa con press desequilibrado de pesa rusa;kettlebell;anterior_deltoid, gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-overhead-carry;Carry Overhead de Kettlebell;Kettlebell Overhead Carry;Paseo con Kettlebell sobre la Cabeza;kettlebell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:kettlebell-overhead-hold;Maintenance en tête de Kettlebell;Kettlebell Overhead Hold;Sostén con Pesa Rusa sobre la Cabeza;kettlebell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:kettlebell-overhead-tricep-extension;Extension du tricep en tête de Kettlebell;Kettlebell Overhead Tricep Extension;Extensión de tríceps por encima de la cabeza con pesa rusa;kettlebell;triceps_brachii;strength;G?n?rable;Non
+repdb:kettlebell-pullover;Pull-over de kettlebell;Kettlebell Pullover;Pullover con pesa rusa;kettlebell;latissimus_dorsi, pectoralis_major;strength;G?n?rable;Non
+repdb:kettlebell-rack-hold;Maintenance du rack Kettlebell;Kettlebell Rack Hold;Sostén con Pesa Rusa en Posición de Rack;kettlebell;anterior_deltoid;strength;G?n?rable;Non
+repdb:kettlebell-reverse-lunge;Kettlebell Lunge inversé;Kettlebell Reverse Lunge;Zancada Inversa con Kettlebell;kettlebell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-reverse-wrist-curl;Kettlebell Courbe de poignet inversée;Kettlebell Reverse Wrist Curl;Curl de Muñeca Inverso con Kettlebell;kettlebell;forearm_extensors;strength;G?n?rable;Non
+repdb:kettlebell-rotational-lunge;Lune rotative de Kettlebell;Kettlebell Rotational Lunge;Zancada rotacional con pesa rusa;kettlebell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-russian-twist;Kettlebell Twist russe;Kettlebell Russian Twist;Giro ruso con pesa rusa;kettlebell;obliques;strength;G?n?rable;Non
+repdb:kettlebell-shrug;Chrysalide de Kettlebell;Kettlebell Shrug;Encogimiento de Hombros con Kettlebell;kettlebell;trapezius;strength;G?n?rable;Non
+repdb:kettlebell-single-leg-deadlift;Kettlebell Jambe unique Deadlift;Kettlebell Single Leg Deadlift;Peso muerto a una pierna con pesa rusa;kettlebell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:kettlebell-skull-crusher;Crâne de Kettlebell;Kettlebell Skull Crusher;Skull crusher con pesa rusa;kettlebell;triceps_brachii;strength;G?n?rable;Non
+repdb:kettlebell-squat;Squat de kettlebell;Kettlebell Squat;Sentadilla con Kettlebell;kettlebell;quadriceps;strength;G?n?rable;Non
+repdb:kb-step-up-to-balance;Kettlebell Étape vers l'équilibre;Kettlebell Step-Up to Balance;Step-Up con Equilibrio y Pesas Rusas;kettlebell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-sumo-deadlift;Kettlebell Sumo Deadlift;Kettlebell Sumo Deadlift;Peso muerto sumo con pesa rusa;kettlebell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:kettlebell-svend-press;Presse à vend Kettlebell;Kettlebell Svend Press;Press Svend con Kettlebell;kettlebell;pectoralis_major;strength;G?n?rable;Non
+repdb:kettlebell-tibialis-raise;L'élève de Kettlebell Tibialis;Kettlebell Tibialis Raise;Elevación de Tibial con Pesa Rusa;kettlebell;tibialis_anterior;strength;G?n?rable;Non
+repdb:kettlebell-turkish-get-ups;Kettlebell turc se lève;Kettlebell Turkish Get Ups;Levantamiento Turco con Kettlebell;kettlebell;anterior_deltoid, gluteus_maximus, rectus_abdominis;strength;G?n?rable;Non
+repdb:kettlebell-wrist-curl;Curl du poignet de Kettlebell;Kettlebell Wrist Curl;Curl de Muñeca con Kettlebell;kettlebell;forearm_flexors;strength;G?n?rable;Non
+repdb:kneeling-cable-row;Ligne de câbles de genouillage;Kneeling Cable Row;Remo en Polea Arrodillado;cable;latissimus_dorsi;strength;G?n?rable;Non
+repdb:l-sit;L Sie;L Sit;L-Sit;dip_station;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:landmine-press;Presse sur les mines terrestres;Landmine Press;Press Landmine;barbell;anterior_deltoid, pectoralis_major;strength;G?n?rable;Non
+repdb:landmine-single-arm-overhead-hold;Détention d ' une seule arme de mine;Landmine Single-Arm Overhead Hold;Sostén Landmine a Un Brazo sobre la Cabeza;barbell;anterior_deltoid;strength;G?n?rable;Non
+repdb:locust-pose;Pose de locomoteur;Locust Pose;Postura del Saltamontes;Poids du corps;erector_spinae, gluteus_maximus;strength;G?n?rable;Non
+repdb:lunge;Lunge;Lunge;Zancada;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:machine-calf-raise;Soulevez la machine;Machine Calf Raise;Elevación de Pantorrillas en Máquina;standing_calf_raise_machine;gastrocnemius, soleus;strength;G?n?rable;Non
+repdb:machine-chest-fly;Vol de la poitrine de la machine;Machine Chest Fly;Aperturas en Máquina;chest_fly_machine;pectoralis_major;strength;G?n?rable;Non
+repdb:machine-reverse-fly;Vol de la machine vers l'arrière;Machine Reverse Fly;Apertura Inversa en Máquina;reverse_fly_machine;posterior_deltoid;strength;G?n?rable;Non
+repdb:medicine-ball-side-throw;Lance-balles médicales latérales;Medicine Ball Side Throw;Lanzamiento Lateral con Balón Medicinal;medicine_ball;obliques;strength;G?n?rable;Non
+repdb:muscle-ups;Les muscles haut;Muscle Ups;Muscle-Ups;pull_up_bar;latissimus_dorsi, triceps_brachii;strength;G?n?rable;Non
+repdb:negative-pull-ups;Tirs négatifs;Negative Pull Ups;Dominadas Negativas;pull_up_bar;latissimus_dorsi;strength;G?n?rable;Non
+repdb:nordic-hamstring-curl;Courroie nordique de hambrage;Nordic Hamstring Curl;Curl Nórdico de Isquiotibiales;glute_ham_developer;hamstrings;strength;G?n?rable;Non
+repdb:one-arm-dumbbell-preacher-curl;Un bras Dumbbell Preacher Curl;One Arm Dumbbell Preacher Curl;Curl Predicador con Mancuerna a Un Brazo;dumbbell;biceps_brachii;strength;G?n?rable;Non
+repdb:one-arm-kettlebell-bicep-curl;Un bras Kettlebell Bicep Curl;One Arm Kettlebell Bicep Curl;Curl de Bíceps con Pesa Rusa a Un Brazo;kettlebell;biceps_brachii;strength;G?n?rable;Non
+repdb:one-arm-kettlebell-floor-glute-bridge-press;Un bras Kettlebell Floor Glute Bridge Presse;One Arm Kettlebell Floor Glute Bridge Press;Press en Puente de Glúteos en Suelo con Pesa Rusa a Un Brazo;kettlebell;gluteus_maximus, pectoralis_major;strength;G?n?rable;Non
+repdb:one-arm-kettlebell-front-squat;Un bras Kettlebell avant squat;One Arm Kettlebell Front Squat;Sentadilla Frontal con Pesa Rusa a Un Brazo;kettlebell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:one-arm-kettlebell-swing;Un bras Kettlebell Swing;One Arm Kettlebell Swing;Swing con Pesa Rusa a Un Brazo;kettlebell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:one-arm-dumbbell-push-press;Presse-poussoir à un bras;One-Arm Dumbbell Push Press;Push Press con Mancuerna a Un Brazo;dumbbell;anterior_deltoid;strength;G?n?rable;Non
+repdb:one-arm-dumbbell-swing;Balançoire d'un bras;One-Arm Dumbbell Swing;Swing con Mancuerna a un Brazo;dumbbell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:one-arm-kettlebell-bottoms-up-press;Appuyez sur le bouton de fond pour un bras Kettlebell;One-Arm Kettlebell Bottoms-Up Press;Press Strict con Pesa Rusa Invertida a Un Brazo;kettlebell;anterior_deltoid;strength;G?n?rable;Non
+repdb:one-arm-kettlebell-tricep-kickback;Un bras Kettlebell Tricep Kickback;One-Arm Kettlebell Tricep Kickback;Extensión de Tríceps a Un Brazo con Pesa Rusa;kettlebell;triceps_brachii;strength;G?n?rable;Non
+repdb:one-arm-landmine-press;Presse sur les mines terrestres à une arme;One-Arm Landmine Press;Press Landmine con Un Brazo;barbell;anterior_deltoid, pectoralis_major;strength;G?n?rable;Non
+repdb:one-arm-lat-pulldown;Un-bras Lat Pulldown;One-Arm Lat Pulldown;Jalón al Pecho con Un Brazo;cable;latissimus_dorsi;strength;G?n?rable;Non
+repdb:one-arm-single-leg-dumbbell-romanian-deadlift;Un bras mono-leg Dumbbell Roumain Deadlift;One-Arm Single-Leg Dumbbell Romanian Deadlift;Peso Muerto Rumano a Una Pierna con Mancuerna a Un Brazo;dumbbell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:one-arm-single-leg-kettlebell-romanian-deadlift;Un bras seul-leg Kettlebell Roumain Deadlift;One-Arm Single-Leg Kettlebell Romanian Deadlift;Peso Muerto Rumano a Una Pierna con Pesa Rusa a Un Brazo;kettlebell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:pause-pull-up;Pull-up de la pause;Pause Pull-Up;Dominada con Pausa;pull_up_bar;latissimus_dorsi;strength;G?n?rable;Non
+repdb:pause-squat;Pause Squat;Pause Squat;Sentadilla con Pausa;barbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:pec-deck;Pec Deck;Pec Deck;Pec Deck;pec_deck;pectoralis_major;strength;G?n?rable;Non
+repdb:pike-push-ups;Pike Push Ups;Pike Push Ups;Flexiones en Pica;Poids du corps;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:pilates-kneeling-side-kick;Pilates Kick côté de genou;Pilates Kneeling Side Kick;Patada Lateral de Rodillas de Pilates;Poids du corps;gluteus_medius, obliques;strength;G?n?rable;Non
+repdb:pilates-leg-pull-back;Pilates jambes tirer en arrière;Pilates Leg Pull Back;Leg Pull Back de Pilates;Poids du corps;erector_spinae, gluteus_maximus;strength;G?n?rable;Non
+repdb:pilates-leg-pull-front;Pilates Leg Pulp Front;Pilates Leg Pull Front;Leg Pull Front de Pilates;Poids du corps;gluteus_maximus, rectus_abdominis;strength;G?n?rable;Non
+repdb:pilates-roll-over;Les Pilates roulent;Pilates Roll Over;Roll Over de Pilates;Poids du corps;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:pilates-side-bend;Pilates côté Bend;Pilates Side Bend;Flexión Lateral de Pilates;Poids du corps;gluteus_medius, obliques;strength;G?n?rable;Non
+repdb:pistol-squat;Squat de pistol;Pistol Squat;Sentadilla a una Pierna (Pistol);Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:planche;Planche;Planche;Plancha Calisténica;Poids du corps;anterior_deltoid, pectoralis_major;strength;G?n?rable;Non
+repdb:plank;Planche sur les avant-bras;Plank;Plancha;Poids du corps;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:plank-knee-tuck;Tour de genou en planche;Plank Knee Tuck;Rodilla al Pecho en Plancha;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:plate-pinch;Poinçon de plaque;Plate Pinch;Agarre de Discos;plates;forearm_flexors;strength;G?n?rable;Non
+repdb:plate-pullover;Pull-over sur plaque;Plate Pullover;Pullover con Disco;plates;latissimus_dorsi, pectoralis_major;strength;G?n?rable;Non
+repdb:plate-loaded-glute-drive;Disque de colle à plaques;Plate-Loaded Glute Drive;Empuje de Glúteo en Máquina de Discos;hip_thrust_machine;gluteus_maximus;strength;G?n?rable;Non
+repdb:plate-loaded-seated-dip-machine;Machine à dip assise sur plaque;Plate-Loaded Seated Dip Machine;Máquina de Fondos Sentado con Discos;plate_loaded_dip_machine;triceps_brachii;strength;G?n?rable;Non
+repdb:plate-loaded-shrug;Échauds à plaques;Plate-Loaded Shrug;Encogimiento de Hombros en Máquina de Discos;shrug_machine;trapezius;strength;G?n?rable;Non
+repdb:preacher-curl;Curl de prédicateur;Preacher Curl;Curl en Banco Scott;ez_bar;biceps_brachii;strength;G?n?rable;Non
+repdb:pseudo-planche-push-ups;Push Ups de Pseudo Planche;Pseudo Planche Push Ups;Push-Ups de Pseudo Plancha;Poids du corps;anterior_deltoid, pectoralis_major;strength;G?n?rable;Non
+repdb:push-press;Poussez la touche;Push Press;Press de Empuje;barbell;anterior_deltoid, lateral_deltoid;strength;G?n?rable;Non
+repdb:rear-delt-fly;Vol arrière de Delt;Rear Delt Fly;Apertura de Deltoides Posterior;dumbbell;posterior_deltoid, rhomboids;strength;G?n?rable;Non
+repdb:renegade-row;Ligne de renegade;Renegade Row;Remo Renegado;dumbbell;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:reverse-grip-lat-pulldown;Poignée inversée Lat Tire vers le bas;Reverse Grip Lat Pulldown;Jalón al Pecho Agarre Supino;cable;biceps_brachii, latissimus_dorsi;strength;G?n?rable;Non
+repdb:reverse-lunge;Lunge inversé;Reverse Lunge;Zancada Inversa;dumbbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:reverse-nordic-curl;Inverser la courbe nordique;Reverse Nordic Curl;Nordic Curl Inverso;Poids du corps;quadriceps;strength;G?n?rable;Non
+repdb:reverse-plank;Planche inversée;Reverse Plank;Plancha Inversa;Poids du corps;erector_spinae, gluteus_maximus;strength;G?n?rable;Non
+repdb:reverse-plank-dips;Dips de planc inverse;Reverse Plank Dips;Fondos en Plancha Invertida;Poids du corps;triceps_brachii;strength;G?n?rable;Non
+repdb:reverse-tabletop-hip-pulses;Pulses de la table inversées;Reverse Tabletop Hip Pulses;Pulsos de Cadera en Mesa Invertida;Poids du corps;gluteus_maximus;strength;G?n?rable;Non
+repdb:revolved-chair-pose;Poste de président renouvelable;Revolved Chair Pose;Postura de la Silla Girada;Poids du corps;obliques, quadriceps;strength;G?n?rable;Non
+repdb:revolved-crescent-lunge;Lunge du Croissant-Rouge;Revolved Crescent Lunge;Zancada Alta Girada;Poids du corps;obliques, quadriceps;strength;G?n?rable;Non
+repdb:ring-dead-hang;Anneau Dead Hang;Ring Dead Hang;Cuelgue Estático en Anillas;rings;forearm_flexors;strength;G?n?rable;Non
+repdb:ring-face-pull;Tir à la face de l'anneau;Ring Face Pull;Face Pull en Anillas;rings;posterior_deltoid, rhomboids;strength;G?n?rable;Non
+repdb:ring-l-sit;Anneau L-Sit;Ring L-Sit;L-Sit en Anillas;rings;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:ring-muscle-up;Ring Muscle-Up;Ring Muscle-Up;Muscle-Up en Anillas;rings;latissimus_dorsi, pectoralis_major, triceps_brachii;strength;G?n?rable;Non
+repdb:ring-plank;Planche à anneaux;Ring Plank;Plancha en Anillas;rings;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:ring-push-up;Raccordement de poussée;Ring Push-Up;Flexión en Anillas;rings;pectoralis_major, triceps_brachii;strength;G?n?rable;Non
+repdb:ring-row;Ring Row;Ring Row;Remo en Anillas;rings;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:ring-support-hold;Support de l'anneau;Ring Support Hold;Soporte Estático en Anillas;rings;pectoralis_major, triceps_brachii;strength;G?n?rable;Non
+repdb:rings-inverted-row;Anneaux en ligne inversée;Rings Inverted Row;Remo Invertido en Anillas;rings;latissimus_dorsi, rhomboids, trapezius;strength;G?n?rable;Non
+repdb:rope-climb;Escalade des cordes;Rope Climb;Trepa de Cuerda;climbing_rope;latissimus_dorsi;strength;G?n?rable;Non
+repdb:sandbag-carry;Sac à sable;Sandbag Carry;Caminata con Saco de Arena;sandbag;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:scissor-kicks;Ciseaux;Scissor Kicks;Tijeras;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:shrimp-squat;Squat de crevettes;Shrimp Squat;Sentadilla Shrimp;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:side-lunge;Lunge latéral;Side Lunge;Zancada Lateral;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:side-plank;Planche latérale;Side Plank;Plancha Lateral;Poids du corps;obliques, transverse_abdominis;strength;G?n?rable;Non
+repdb:side-plank-leg-lift;Planche latérale avec lève-jambes;Side Plank with Leg Lift;Plancha Lateral con Elevación de Pierna;Poids du corps;gluteus_medius, obliques;strength;G?n?rable;Non
+repdb:side-lying-hip-abduction;Enlèvement de la hanche latérale;Side-Lying Hip Abduction;Abducción de Cadera Acostado de Lado;Poids du corps;abductors, gluteus_medius;strength;G?n?rable;Non
+repdb:side-lying-lateral-raise;Élevée latérale lyophilisée;Side-Lying Lateral Raise;Elevación Lateral Tumbado de Lado;dumbbell;lateral_deltoid;strength;G?n?rable;Non
+repdb:single-db-svend-press;Une seule ampoule Presse à vend;Single Dumbbell Svend Press;Press Svend con una Mancuerna;dumbbell;pectoralis_major;strength;G?n?rable;Non
+repdb:single-leg-extension;Extension d'une jambe;Single Leg Extension;Extensión de Cuádriceps a Una Pierna;leg_extension;quadriceps;strength;G?n?rable;Non
+repdb:single-leg-glute-bridge;Pont de colle à jambe unique;Single Leg Glute Bridge;Puente de Glúteo a Una Pierna;Poids du corps;gluteus_maximus;strength;G?n?rable;Non
+repdb:single-leg-lying-leg-curl;Courbe de jambe allongée unique;Single Leg Lying Leg Curl;Curl de Pierna Tumbado a Una Pierna;leg_curl;hamstrings;strength;G?n?rable;Non
+repdb:single-leg-press;Appuyez sur une seule jambe;Single Leg Press;Prensa de Piernas a Una Pierna;leg_press;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:single-leg-rdl-hold;Poignée unique RDL;Single Leg RDL Hold;Peso Muerto Rumano a Una Pierna Isométrico;Poids du corps;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:single-leg-romanian-deadlift;Une seule jambe Roumain Deadlift;Single Leg Romanian Deadlift;Peso Muerto Rumano a Una Pierna;dumbbell;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:single-arm-chest-supported-dumbbell-row;Ligne d'étreinte à bras unique avec appui de la poitrine;Single-Arm Chest-Supported Dumbbell Row;Remo con Mancuerna a Una Mano con Pecho Apoyado;dumbbell;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:single-arm-hammer-curl;Courroie de marteau à bras simple;Single-Arm Hammer Curl;Curl martillo unilateral;dumbbell;brachialis, brachioradialis;strength;G?n?rable;Non
+repdb:single-arm-plank;Planche à bras unique;Single-Arm Plank;Plancha a Un Brazo;Poids du corps;obliques, rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:single-arm-plate-loaded-lateral-raise;Levée latérale sur plaque à bras unique;Single-Arm Plate-Loaded Lateral Raise;Elevación Lateral a Un Brazo en Máquina de Discos;plate_loaded_lateral_raise_machine;lateral_deltoid;strength;G?n?rable;Non
+repdb:single-leg-box-squat;Squat à boîte à sucre;Single-Leg Box Squat;Sentadilla en Caja a Una Pierna;plyo_box;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:single-leg-hip-thrust;Thrust à hanche simple;Single-Leg Hip Thrust;Empuje de Cadera a Una Pierna;flat_bench;gluteus_maximus;strength;G?n?rable;Non
+repdb:single-leg-hip-thrust-hold;Suspension de la prothèse à hanche simple;Single-Leg Hip Thrust Hold;Empuje de Cadera a Una Pierna Isométrico;flat_bench;gluteus_maximus;strength;G?n?rable;Non
+repdb:six-inch-hold;Six pouces de cale;Six Inch Hold;Mantenimiento a 15 cm del Suelo;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:skull-crusher;Crâne en croûte;Skull Crusher;Skull Crusher;barbell;triceps_brachii;strength;G?n?rable;Non
+repdb:sled-push;Poussée de traîneau;Sled Push;Empuje de Trineo;sled;gastrocnemius, gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:sled-row;Ligne de traîneau;Sled Row;Remo con Trineo;sled;latissimus_dorsi;strength;G?n?rable;Non
+repdb:smith-machine-calf-raise;Montage de la machine Smith Calf;Smith Machine Calf Raise;Elevación de Talón en Máquina Smith;smith_machine;gastrocnemius;strength;G?n?rable;Non
+repdb:smith-machine-front-squat;Squat avant de la machine Smith;Smith Machine Front Squat;Sentadilla Frontal en Máquina Smith;smith_machine;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:smith-machine-good-morning;Smith Machine Bonjour;Smith Machine Good Morning;Buenos Días en Máquina Smith;smith_machine;erector_spinae, hamstrings;strength;G?n?rable;Non
+repdb:smith-machine-hip-thrust;Smith Machine Hip Thrust;Smith Machine Hip Thrust;Hip Thrust en Máquina Smith;smith_machine;gluteus_maximus, gluteus_medius;strength;G?n?rable;Non
+repdb:smith-machine-reverse-lunge;Smith Machine Lunge inverse;Smith Machine Reverse Lunge;Zancada Inversa en Máquina Smith;smith_machine;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:smith-machine-rdl;Smith Machine Roumaine Deadlift;Smith Machine Romanian Deadlift;Peso Muerto Rumano en Máquina Smith;smith_machine;hamstrings;strength;G?n?rable;Non
+repdb:smith-machine-split-squat;Smith Machine Split Squat;Smith Machine Split Squat;Sentadilla en Tijera en Máquina Smith;smith_machine;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:spider-curl;Courbe d'araignée;Spider Curl;Curl Araña;dumbbell;biceps_brachii;strength;G?n?rable;Non
+repdb:spiderman-push-up;Spiderman pousse vers le haut;Spiderman Push-Up;Flexión Spiderman;Poids du corps;pectoralis_major, triceps_brachii;strength;G?n?rable;Non
+repdb:squat-hold;Suspendre la cale;Squat Hold;Sentadilla Isométrica;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:squat-pulse;Pulsion de squat;Squat Pulse;Sentadilla con Pulsos;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:stability-ball-hip-bridge;Pont de la balle de stabilité Hip;Stability Ball Hip Bridge;Puente de Cadera con Balón de Estabilidad;stability_ball;gluteus_maximus;strength;G?n?rable;Non
+repdb:ball-leg-curl;Courbure des jambes à boules de stabilité;Stability Ball Leg Curl;Curl de Piernas con Pelota de Estabilidad;stability_ball;hamstrings;strength;G?n?rable;Non
+repdb:stability-ball-wall-squat;Squat mural de stabilité Ball;Stability Ball Wall Squat;Sentadilla en Pared con Pelota;stability_ball;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:standing-hip-abduction;Enlèvement de la hanche debout;Standing Hip Abduction;Abducción de Cadera de Pie;Poids du corps;abductors, gluteus_medius;strength;G?n?rable;Non
+repdb:step-ups;Déploiement;Step Ups;Step Ups;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:step-up-to-balance;Étape vers l'équilibre;Step-Up to Balance;Step-Up con Equilibrio;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:straight-bar-cable-front-raise;Levier avant du câble à barre droite;Straight-Bar Cable Front Raise;Elevación frontal en polea con barra recta;cable;anterior_deltoid;strength;G?n?rable;Non
+repdb:strict-curl;Courroie stricte;Strict Curl;Curl Estricto;dumbbell;biceps_brachii;strength;G?n?rable;Non
+repdb:suitcase-carry;Port de valises;Suitcase Carry;Paseo del Maletín;kettlebell;forearm_flexors, obliques, quadratus_lumborum;strength;G?n?rable;Non
+repdb:sumo-squat;Squat Sumo;Sumo Squat;Sentadilla Sumo;barbell;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:superman;Superman;Superman;Superman;Poids du corps;erector_spinae, gluteus_maximus;strength;G?n?rable;Non
+repdb:supine-windshield-wipers;Essuie-glaces de pare-brise;Supine Windshield Wipers;Limpiaparabrisas Tumbado;Poids du corps;obliques, rectus_abdominis;strength;G?n?rable;Non
+repdb:supported-shoulderstand;Porte-épaules supportée;Supported Shoulderstand;Vela con Apoyo;Poids du corps;erector_spinae, rectus_abdominis;strength;G?n?rable;Non
+repdb:supported-single-leg-stand;Stand mono-leg supporté;Supported Single-Leg Stand;Equilibrio a Una Pierna con Apoyo;Poids du corps;gastrocnemius, gluteus_medius;strength;G?n?rable;Non
+repdb:t-bar-row;Ligne à barres;T-Bar Row;Remo en T;barbell;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:tandem-stance;Stance Tandem;Tandem Stance;Postura en Tándem;Poids du corps;gastrocnemius, soleus;strength;G?n?rable;Non
+repdb:thoracic-bridge;Pont thoracique;Thoracic Bridge;Puente Torácico;Poids du corps;erector_spinae, gluteus_maximus;strength;G?n?rable;Non
+repdb:three-legged-dog;Chien à trois pattes en bas;Three-Legged Downward Dog;Perro de Tres Patas;Poids du corps;anterior_deltoid, gluteus_maximus;strength;G?n?rable;Non
+repdb:toes-to-bar;Les orteils à barres;Toes to Bar;Toes to Bar;pull_up_bar;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:tree-pose;Pose de l'arbre;Tree Pose;Postura del Árbol;Poids du corps;gluteus_medius, quadriceps;strength;G?n?rable;Non
+repdb:triceps-dip-hold-bench;Accroche-toi au banc.;Triceps Dip Hold on Bench;Fondos de Tríceps Isométricos en Banco;Poids du corps;triceps_brachii;strength;G?n?rable;Non
+repdb:triceps-dip-hold-bars;Accroche-toi sur les barres de dip;Triceps Dip Hold on Dip Bars;Fondos de Tríceps Isométricos en Paralelas;dip_station;pectoralis_major, triceps_brachii;strength;G?n?rable;Non
+repdb:trx-bicep-curl;TRX Bicep Curl;TRX Bicep Curl;Curl de Bíceps TRX;suspension_trainer;biceps_brachii;strength;G?n?rable;Non
+repdb:trx-chest-press;TRX Presse poitrine;TRX Chest Press;Press de Pecho con TRX;suspension_trainer;pectoralis_major;strength;G?n?rable;Non
+repdb:trx-face-pull;Tir à la face TRX;TRX Face Pull;Face Pull con TRX;suspension_trainer;posterior_deltoid, rhomboids;strength;G?n?rable;Non
+repdb:trx-hamstring-curl;TRX Courroie de hartring;TRX Hamstring Curl;Curl de Isquiotibiales con TRX;suspension_trainer;hamstrings;strength;G?n?rable;Non
+repdb:trx-lunge;TRX Lunge;TRX Lunge;Zancada TRX;suspension_trainer;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:trx-pistol-squat;Squat de pistol TRX;TRX Pistol Squat;Sentadilla Pistola con TRX;suspension_trainer;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:trx-plank;Planche TRX;TRX Plank;Plancha en TRX;suspension_trainer;rectus_abdominis, transverse_abdominis;strength;G?n?rable;Non
+repdb:trx-row;Ligne TRX;TRX Row;Remo TRX;suspension_trainer;latissimus_dorsi, rhomboids;strength;G?n?rable;Non
+repdb:trx-side-plank;Planche latérale TRX;TRX Side Plank;Plancha Lateral en TRX;suspension_trainer;obliques, transverse_abdominis;strength;G?n?rable;Non
+repdb:trx-squat;Squat TRX;TRX Squat;Sentadilla TRX;suspension_trainer;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:trx-tricep-extension;Extension des triceps TRX;TRX Triceps Extension;Extensión de Tríceps TRX;suspension_trainer;triceps_brachii;strength;G?n?rable;Non
+repdb:trx-y-fly;TRX Y-Fly;TRX Y-Fly;TRX Y-Fly;suspension_trainer;posterior_deltoid, trapezius;strength;G?n?rable;Non
+repdb:v-ups;V Hauts;V Ups;V-Ups;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:v-bar-lat-pulldown;V-Bar Lat Pulpdown;V-Bar Lat Pulldown;Jalón al Pecho con Barra en V;lat_pulldown_machine;latissimus_dorsi;strength;G?n?rable;Non
+repdb:v-sit;V-Sit;V-Sit;Posición en V;Poids du corps;hip_flexors, rectus_abdominis;strength;G?n?rable;Non
+repdb:wall-ball;Balle murale;Wall Ball;Wall Ball;wall_ball;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:wall-sit;Siège mural;Wall Sit;Sentadilla en Pared;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:warrior-one;Guerrier I;Warrior I;Guerrero I;Poids du corps;gluteus_maximus, quadriceps;strength;G?n?rable;Non
+repdb:warrior-two;Le guerrier II;Warrior II;Guerrero II;Poids du corps;gluteus_medius, quadriceps;strength;G?n?rable;Non
+repdb:warrior-three;Le guerrier III;Warrior III;Guerrero III;Poids du corps;gluteus_maximus, hamstrings;strength;G?n?rable;Non
+repdb:weighted-dips;Dips pondérés;Weighted Dips;Fondos Lastrados;dip_station;pectoralis_major, triceps_brachii;strength;G?n?rable;Non
+repdb:wide-stance-leg-press;Presse à jambes à grande échelle;Wide-Stance Leg Press;Prensa de piernas con postura amplia;leg_press;adductors;strength;G?n?rable;Non
+repdb:wrist-roller;Rouleaux de poignet;Wrist Roller;Rodillo de Muñeca;wrist_roller;forearm_extensors, forearm_flexors;strength;G?n?rable;Non

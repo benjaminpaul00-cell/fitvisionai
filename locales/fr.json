@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Autorisez FitVision AI à lire les codes-barres et à prendre les photos de repas ou de suivi que vous choisissez d’ajouter.",
+    "NSPhotoLibraryUsageDescription": "Autorisez FitVision AI à importer les photos de repas ou de suivi que vous choisissez d’ajouter.",
+    "NSMotionUsageDescription": "Autorisez FitVision AI à afficher votre nombre de pas quotidien.",
+    "NSHealthShareUsageDescription": "Autorisez FitVision AI à afficher la durée de votre sommeil dans le tableau de bord."
+  }
+}

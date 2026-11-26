@@ -1,0 +1,8 @@
+{
+  "ios": {
+    "NSCameraUsageDescription": "Permite que FitVision AI escanee códigos de barras y tome las fotos de comidas o de progreso que elijas agregar.",
+    "NSPhotoLibraryUsageDescription": "Permite que FitVision AI importe las fotos de comidas o de progreso que elijas agregar.",
+    "NSMotionUsageDescription": "Permite que FitVision AI muestre cuántos pasos das cada día.",
+    "NSHealthShareUsageDescription": "Permite que FitVision AI muestre la duración de tu sueño en el panel."
+  }
+}

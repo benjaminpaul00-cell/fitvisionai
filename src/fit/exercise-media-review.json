@@ -1,0 +1,14 @@
+{
+  "repdb:bench-press": { "status": "replaced", "hidePeak": true, "observed": ["start", "peak"], "notes": "The Gym visual clip 0025 shows the flat barbell bench press through chest-level descent and extension. The original misleading low pose stays hidden." },
+  "repdb:bodyweight-squat": { "status": "visually-verified", "observed": ["start", "peak"], "notes": "Both poses match the unloaded squat. No obvious anatomy or equipment mismatch." },
+  "repdb:goblet-squat": { "status": "replaced", "hidePeak": true, "observed": ["start", "peak"], "notes": "The Gym visual clip 0534 shows a front-held kettlebell and a consistent stance across the squat. The original mismatched low pose stays hidden." },
+  "repdb:push-up": { "status": "visually-verified", "swapPhases": true, "observed": ["start", "peak"], "notes": "The source phase order is reversed relative to the instructions. The extended position is the start." },
+  "repdb:plank": { "status": "visually-verified", "observed": ["main"], "notes": "Static forearm support with elbows and toes visibly bearing weight." },
+  "repdb:db-bench-press": { "status": "uncertain", "observed": ["start", "peak"], "notes": "The side angle and overlap obscure the far hand and dumbbell in the low pose." },
+  "repdb:ab-wheel-rollout": { "status": "visually-verified", "observed": ["start", "peak"], "notes": "Both poses show kneeling support with both hands on the wheel. Travel is visible." },
+  "repdb:90-90-hold": { "status": "visually-verified", "observed": ["main"], "notes": "Seated supported posture with both knees bent and the front shin across the body." },
+  "repdb:90-90-switch": { "status": "visually-verified", "observed": ["start", "peak"], "notes": "The front leg changes across the two seated positions. The intermediate motion is not depicted." },
+  "repdb:air-bike": { "status": "visually-verified", "observed": ["main"], "notes": "The fan bike, moving handles and supported pedaling position match the instructions." },
+  "repdb:plank-knee-tuck": { "status": "visually-verified", "observed": ["start", "peak"], "notes": "High plank changes to a single knee tuck with both hands supported." },
+  "repdb:close-grip-bench-press": { "status": "uncertain", "observed": ["start", "peak"], "notes": "The overhead view shows the narrow grip but obscures the height and track of the bar." }
+}

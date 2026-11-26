@@ -5,6 +5,17 @@ node_modules/
 
 # Expo
 .expo/
+.wrangler/
+
+# RepDB build inputs are generated locally under the in-app license.
+/assets/repdb/
+/src/fit/exercise-catalog.generated.ts
+/src/fit/exercise-media.generated.ts
+/src/fit/exercise-french.generated.ts
+/assets/gym-visual/
+/src/fit/gym-visual-media.generated.ts
+/src/fit/gym-visual-stills.generated.ts
+/src/fit/gym-visual-catalogue.json
 dist/
 web-build/
 expo-env.d.ts
@@ -31,7 +42,11 @@ yarn-error.*
 *.pem
 
 # local env files
+.env
 .env*.local
+.dev.vars*
+/GoogleService-Info.plist
+/google-services*.json
 
 # typescript
 *.tsbuildinfo
@@ -41,3 +56,6 @@ example
 # generated native folders
 /ios
 /android
+
+# Local Cloudflare state
+.wrangler/

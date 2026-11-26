@@ -1,0 +1,23 @@
+{
+  "revision": "7455efae41b330c265e7cd4b78dfa848e7ce5ebd",
+  "cases": {
+    "repdb:balance-dome-squat": {
+      "status": "confirmed",
+      "source": "1705",
+      "candidates": ["1705"],
+      "note": "Both feet stay on the upward-facing dome; arms remain forward while the hips and knees flex, then extend to stand."
+    },
+    "repdb:banded-seated-hip-abduction": {
+      "status": "confirmed",
+      "source": "3006",
+      "candidates": ["3006"],
+      "note": "Seated upright on a bench, band around both thighs just above the knees. The feet remain on the floor as the knees open and return under control."
+    },
+    "repdb:medicine-ball-slam": {
+      "status": "confirmed",
+      "source": "1354",
+      "candidates": ["1354"],
+      "note": "Both hands lift a weighted ball overhead, drive down between the feet, and pick it up from the floor. The clip depicts the pickup variant and does not show a catch."
+    }
+  }
+}

@@ -1,0 +1,59 @@
+name = "fitvision-api"
+main = "server/cloudflare-worker.mjs"
+compatibility_date = "2026-11-25"
+preview_urls = false
+
+[observability]
+enabled = false
+
+[env.development]
+name = "fitvision-api-dev"
+workers_dev = true
+
+[env.development.vars]
+ENVIRONMENT = "development"
+ALLOWED_WEB_ORIGINS = "http://localhost:8081,http://127.0.0.1:8081"
+
+[[env.development.durable_objects.bindings]]
+name = "QUOTA"
+class_name = "FitVisionQuota"
+
+[[env.development.migrations]]
+tag = "v1"
+new_sqlite_classes = ["FitVisionQuota"]
+
+[[env.development.ratelimits]]
+name = "IP_RATE_LIMIT"
+namespace_id = "41201"
+simple = { limit = 180, period = 60 }
+
+[env.production]
+name = "fitvision-api"
+workers_dev = true
+
+[env.production.vars]
+ENVIRONMENT = "production"
+# Supply exact HTTPS browser origins when deploying the web client.
+ALLOWED_WEB_ORIGINS = ""
+
+[env.production.secrets]
+required = ["FIREBASE_API_KEY", "MONGUSTO_API_KEY"]
+
+[[env.production.durable_objects.bindings]]
+name = "QUOTA"
+class_name = "FitVisionQuota"
+
+[[env.production.migrations]]
+tag = "v1"
+new_sqlite_classes = ["FitVisionQuota"]
+
+[[env.production.ratelimits]]
+name = "IP_RATE_LIMIT"
+namespace_id = "41202"
+simple = { limit = 180, period = 60 }
+
+# Enable separately in each environment when a reviewed photo route uses it.
+# [env.development.ai]
+# binding = "AI"
+# [env.production.ai]
+# binding = "AI"

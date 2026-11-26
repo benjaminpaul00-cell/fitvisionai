@@ -1,0 +1,125 @@
+"""Build the private in-app RepDB assets. Requires Pillow."""
+from concurrent.futures import ThreadPoolExecutor
+from functools import partial
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+from urllib.request import Request, urlopen
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parents[1]
+VERSION = "f0347a22f309cfef33139a273f2391b69e0254a5"
+BASE = f"https://huggingface.co/datasets/RepDB/exercise-dataset/resolve/{VERSION}"
+OUT = ROOT / "assets" / "repdb"
+GENERATED = ROOT / "src" / "fit" / "exercise-catalog.generated.ts"
+
+def read(path):
+    for attempt in range(3):
+        try:
+            with urlopen(Request(f"{BASE}/{path}", headers={"User-Agent": "FitVisionAI media importer"}), timeout=20) as response:
+                return response.read(8_000_000)
+        except OSError:
+            if attempt == 2:
+                raise
+
+def digest(data):
+    return sha256(data).hexdigest()
+
+def write(path, data):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_bytes(data)
+    tmp.replace(path)
+
+def import_image(path, cached_hashes):
+    assert re.fullmatch(r"images/flat/[a-z0-9-]+\.webp", path), path
+    local = OUT / path.rsplit("/", 1)[-1]
+    try:
+        cached = local.read_bytes() if local.is_file() and path in cached_hashes else b""
+        if cached and digest(cached) == cached_hashes[path]:
+            data = cached
+            with Image.open(BytesIO(data)) as image:
+                assert image.format == "WEBP" and max(image.size) <= 512 and not image.is_animated
+                image.load()
+        else:
+            with Image.open(BytesIO(read(path))) as image:
+                assert image.format == "WEBP" and not getattr(image, "is_animated", False)
+                image.thumbnail((512, 512))
+                buffer = BytesIO()
+                image.convert("RGB").save(buffer, "WEBP", quality=83, method=4)
+                data = buffer.getvalue()
+                write(local, data)
+        return {"source": f"{BASE}/{path}", "file": local.name, "sha256": digest(data), "bytes": len(data)}
+    except (OSError, AssertionError) as error:
+        return {"source": f"{BASE}/{path}", "error": str(error)}
+
+def main():
+    OUT.mkdir(parents=True, exist_ok=True)
+    license_text = read("LICENSE.md")
+    assert b"No redistribution as a dataset" in license_text and b"commercial" in license_text
+    write(OUT / "LICENSE.txt", license_text)
+    raw = json.loads(read("exercises.json"))
+    rows = raw["exercises"]
+    assert len(set(row["id"] for row in rows)) == len(rows)
+    paths = sorted({path for row in rows for path in row["images"]["flat"].values()})
+    report_path = OUT / "manifest.json"
+    previous_report = json.loads(report_path.read_text(encoding="utf-8")) if report_path.is_file() else {}
+    prefix = BASE + "/"
+    cached_hashes = {
+        file["source"][len(prefix):]: file["sha256"]
+        for exercise in previous_report.get("exercises", [])
+        for file in exercise["media"].values()
+        if file["source"].startswith(prefix) and "sha256" in file
+    }
+    with ThreadPoolExecutor(max_workers=18) as pool:
+        files = dict(zip(paths, pool.map(partial(import_image, cached_hashes=cached_hashes), paths)))
+    catalog = []
+    manifest = []
+    references = {}
+    owners = {}
+    for row in rows:
+        key = row["id"]
+        assert re.fullmatch(r"[a-z0-9-]+", key), key
+        phases = {phase: files[path] for phase, path in row["images"]["flat"].items()}
+        valid = {phase: item for phase, item in phases.items() if "file" in item}
+        distinct = len({item["sha256"] for item in valid.values()}) == len(valid)
+        duplicates = {phase: owners[item["sha256"]] for phase, item in valid.items() if item["sha256"] in owners}
+        manifest.append({"id": key, "media": phases, "duplicatePhases": not distinct, "duplicateMediaOwners": duplicates})
+        if not valid or duplicates:
+            continue
+        owners.update({item["sha256"]: key for item in valid.values()})
+        references[key] = {phase: item["file"] for phase, item in valid.items()}
+        eligible = row["category"] == "strength" and distinct
+        catalog.append({
+            "id": "repdb:" + key, "name": row["name_en"], "nameEs": row.get("name_es", row["name_en"]),
+            "level": row["difficulty"], "category": row["category"], "equipment": row.get("equipment"),
+            "bodyweight": row.get("is_bodyweight", False), "primary": row.get("primary_muscles", []), "secondary": row.get("secondary_muscles", []),
+            "force": row.get("force_type"), "instructions": row.get("instructions_en", []), "instructionsEs": row.get("instructions_es", []),
+            "tips": row.get("tips_en", []), "tipsEs": row.get("tips_es", []), "variation": row.get("variation_group"),
+            "eligible": eligible and bool(row["instructions_en"] and row["primary_muscles"]),
+        })
+    generated = "// Generated by scripts/import-exercise-media.py. RepDB in-app license.\n"
+    generated += "export const importedExerciseData = " + json.dumps(catalog, ensure_ascii=False, separators=(",", ":")) + ";\n"
+    write(GENERATED, generated.encode("utf-8"))
+    registry = "// Generated by scripts/import-exercise-media.py.\nexport const importedExerciseMedia: Record<string, Record<string, number>> = {\n"
+    for key, refs in references.items():
+        sources = ", ".join(f"{json.dumps(phase)}: require('../../assets/repdb/{file}')" for phase, file in refs.items())
+        registry += f"  'repdb:{key}': {{ {sources} }},\n"
+    registry += "};\n"
+    write(GENERATED.with_name("exercise-media.generated.ts"), registry.encode("utf-8"))
+    hashes = {}
+    for path, result in files.items():
+        if "sha256" in result:
+            hashes.setdefault(result["sha256"], []).append(path)
+    report = {"provider": "RepDB", "revision": VERSION, "license": f"{BASE}/LICENSE.md",
+              "fileCount": len(paths), "missing": [path for path, file in files.items() if "error" in file],
+              "duplicates": [items for items in hashes.values() if len(items) > 1], "exercises": manifest}
+    write(report_path, json.dumps(report, ensure_ascii=False, indent=2).encode("utf-8"))
+    print(f'{len(catalog)} illustrated; {sum(row["eligible"] for row in catalog)} eligible strength records; '
+          f'{len(paths) - len(report["missing"])} files; {len(report["missing"])} missing; '
+          f'{sum(file.get("bytes", 0) for file in files.values())} image bytes')
+
+if __name__ == "__main__":
+    main()
