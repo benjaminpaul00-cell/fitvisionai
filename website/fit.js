@@ -20,41 +20,25 @@ function placeSign(el,q,yoff,base,fade){
  el.style.fontSize=base+'px'
  show(el,clamp(fade)*(1-lin(s,5.5,9)),'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+s+')',Math.max(0,s-2.6)*1.6/s)
 }
-const gym=$('#gym'),hall=$('#hall'),coach=$('#coaching'),portrait=$('.coach-photo'),label=$('#hall strong')
-const rooms=[coach,gym,hall,dining]
+const walk=$('#walk'),coach=$('#coaching')
 const END=18
 const smooth=x=>x*x*(3-2*x)
+let renderTour
 function travel(){
- const a=smooth(lin(T,5.45,8.62)),b=smooth(lin(T,9.48,12.26)),c=smooth(lin(T,15.6,17.76))
- const yaw=2*(a-b)-c
- const sector=(innerWidth<750?32:50)*Math.PI/180
- const radius=innerWidth/(2*Math.tan(sector/2))
- const corner=Math.sin(Math.PI*yaw)**2
- const zoom=1+corner*(1/Math.cos(sector/2)-1+.025)
- $('.stage').style.perspective=radius+'px'
- rooms.forEach((el,i)=>{
-  const delta=yaw-(i-1),dist=Math.abs(delta)
-  el.style.visibility=dist<1.01?'visible':'hidden'
-  el.style.zIndex=dist<.5?2:1
-  if(dist>1.01)return
-  el.style.transform='translateZ('+radius+'px) rotateY('+(sector*delta)+'rad) translateZ('+(-radius/zoom)+'px)'
-  el.style.setProperty('--edge',Math.min(1,dist*6))
- })
- const goingBack=T>9
- label.textContent=(goingBack?'03  /  ':'02  /  ')+sections[goingBack?2:1].textContent
- hall.classList.toggle('back',goingBack)
- const offset=yaw-1
- hall.style.setProperty('--shift',(-offset*4)+'%')
- dining.inert=yaw<1.94
- const textIn=smooth(lin(T,8.12,8.66))*(1-smooth(lin(T,9.34,9.83)))
- show(mealCopy,textIn,reduced.matches?'none':'translateY('+((1-textIn)*25)+'px)')
- const pan=lin(T,7.62,10.4)
- diningView.style.transform=reduced.matches?'none':'scale('+(1.01+.065*smooth(pan))+')'
+ if(renderTour){
+  if(T>4.2)renderTour(Math.max(T,5))
+  walk.style.opacity=smooth(lin(T,4.54,5))
+ }
+ const textIn=smooth(lin(T,8.17,8.81))*(1-smooth(lin(T,9.35,9.93)))
  const overview=smooth(lin(T,12.8,13.7))*(1-smooth(lin(T,14.5,15.14)))
- const advice=smooth(lin(T,17.34,17.94))
- portrait.style.transform=reduced.matches?'none':'scale('+(1+.055*smooth(lin(T,16.4,18)))+')'
+ const advice=smooth(lin(T,17.27,17.94))
+ show(dining,renderTour?textIn:smooth(lin(T,6,8))*(1-smooth(lin(T,10,12.7))),'none')
+ show(coach,renderTour?advice:smooth(lin(T,15.3,17.4)),'none')
+ dining.inert=textIn<.6
+ mealCopy.style.pointerEvents=dining.inert?'none':'auto'
+ show(mealCopy,renderTour?1:textIn,'translateY('+((1-textIn)*22)+'px)')
  show(s1,overview,'translateY(-50%) scale('+(1.06-.06*overview)+')',(1-overview)*4)
- show(s2,advice,'translateY('+((1-advice)*25)+'px)')
+ show(s2,renderTour?1:advice,'translateY('+((1-advice)*22)+'px)')
  ;[s1,s2].forEach((el,i)=>{el.inert=(i?advice:overview)<.65;el.style.pointerEvents=el.inert?'none':'auto'})
  arrows.style.opacity=overview;arrows.inert=overview<.7
  for(const arrow of arrows.children)arrow.style.pointerEvents=arrows.inert?'none':'auto'
@@ -65,21 +49,26 @@ function travel(){
 function compose(){
  $('.progress i').style.transform='scaleX('+p+')'
  next.querySelector('b').textContent=T>17.8?'↑':'↓'
- sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<6.95?0:T<10.87?1:T<16.64?2:3)))
+ sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<7?0:T<11.5?1:T<16.2?2:3)))
  const fade=easeIn(lin(T,.1,1.35))
  show(hero,1-fade,'translateY('+fade*90+'px) scale('+(1+fade*.16)+')',fade*8)
  turn=easeIO(lin(T,2.8,4.3))
  placeSign(signA,easeIn(lin(T,0,1.65))*.93,-70,34,1)
  placeSign(signB,mix(-1.4,.93,easeIn(lin(T,1.5,3.4))),-60,30,lin(T,1.5,1.9))
- const wi=easeOut(lin(T,3.3,4.2)),wo=easeIn(lin(T,5.24,5.96))
+ const wi=easeOut(lin(T,3.3,4.2)),wo=easeIn(lin(T,5.04,5.56))
  show(wall,wi*(1-wo)*.92,'translate('+(fx(1040,wall.offsetWidth)-wo*420+(1-wi)*260)+'px,175px) perspective(900px) rotateY(-10deg)',(1-wi)*6+wo*8)
- const zi=easeOut(lin(T,3.95,4.3)),zo=lin(T,5.26,5.87),z=zi*(1-zo)
+ const zi=easeOut(lin(T,3.95,4.3)),zo=lin(T,5.05,5.53),z=zi*(1-zo)
  show(zone,z,'translate('+(fx(170,330)-zo*160)+'px,'+(narrow?390:330)+'px) perspective(1000px) rotateY(16deg) scale('+(.94+.06*zi)+')',(1-zi)*10+zo*12)
  zone.style.pointerEvents=z>.5?'auto':'none';zone.inert=z<=.5
  if(z<=.5)zone.classList.remove('open')
  travel()
 }
-const KEYS=[[0,0],[4.3,3.62],[6,3.95],[10.5,4.04],[12,4.45],[13.75,5.96],[14.5,6.12],[15.92,4.45],[18,4.12]]
+try{
+ renderTour=window.makeTour(window.THREE,walk,()=>{layout=true;wake()})
+ renderTour(5)
+ document.body.classList.add('tracking')
+}catch(e){renderTour=null;console.warn(e)}
+const KEYS=renderTour?[[0,0],[4.3,3.62],[5,3.8],[18,3.8]]:[[0,0],[4.3,3.62],[6,3.95],[10.5,4.04],[12,4.45],[13.75,5.96],[14.5,6.12],[15.92,4.45],[18,4.12]]
 function filmTime(t){
  for(let i=1;i<KEYS.length;i++){
  const [a,b]=KEYS[i-1],[c,d]=KEYS[i]
@@ -124,21 +113,31 @@ function paint(){
  if(alpha){ctx.globalAlpha=alpha;ctx.drawImage(cache.get(b),0,0);ctx.globalAlpha=1}
  if(first){first=false;film.style.opacity=1;if(reduced.matches)plate.hidden=true;else film.ontransitionend=()=>plate.hidden=true}
 }
-let raf=0,last=0,layout=true,travelSpeed=3.6
+let raf=0,last=0,layout=true,ride=null,velocity=0
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 function loop(now){
  raf=0;const dt=Math.min(.05,(now-last)/1000);last=now
  const old=p
- const maxStep=dt*( travelSpeed+Math.max(0,Math.abs(target-p)*END-5)*.78)/END
- p=reduced.matches?target:p+clamp((target-p)*(1-Math.exp(-dt*6.6)),-maxStep,maxStep)
- if(Math.abs(p-target)<.00001)p=target
+ if(reduced.matches){p=target;velocity=0;ride=null}
+ else if(ride){
+  ride.elapsed+=dt
+  const u=clamp(ride.elapsed/ride.duration)
+  p=mix(ride.from,target,(1-Math.cos(Math.PI*u))/2)
+  if(u>=1){p=target;ride=null}
+ }else{
+  const d=target-p
+  const v=clamp(d*6,-.122,.122)
+  velocity+=(v-velocity)*(1-Math.exp(-dt*24))
+  p=clamp(p+velocity*dt)
+  if(Math.abs(target-p)<.00002&&Math.abs(velocity)<.0006){p=target;velocity=0}
+ }
  T=p*END
  if(layout||p!==old||slideManual!==null){compose();layout=false}
  paint()
- if(p!==target||slideManual!==null&&slideManual!==slideMix)wake()
+ if(ride||p!==target||slideManual!==null&&slideManual!==slideMix)wake()
 }
 const range=()=>document.documentElement.scrollHeight-innerHeight
-for(const name of ["wheel","touchstart","keydown"])addEventListener(name,()=>{travelSpeed=3.6},{passive:true})
+for(const name of ["wheel","touchstart","keydown"])addEventListener(name,()=>{ride=null},{passive:true})
 function readScroll(){target=clamp(scrollY/range());layout=true;wake()}
 addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',resize);resize()
 document.fonts.ready.then(resize)
@@ -146,7 +145,7 @@ document.fonts.ready.then(resize)
 arrows.children[0].setAttribute('aria-label',all('.links [data-go]')[1].textContent)
 const demo=$('#demo'),help=$('#help'),next=$('.dot'),sections=all('.links [data-go]')
 function go(t){
- travelSpeed=Math.abs(t-T)>6?4:1.95
+ velocity=0;ride={from:p,elapsed:0,duration:.82+.60*Math.abs(t-T)}
  slideManual=null
  scrollTo(0,range()*t/END)
  readScroll()
@@ -161,6 +160,7 @@ for(const d of [demo,help]){
 }
 let model,loading
 function three(){
+ if(window.THREE)return Promise.resolve()
  if(!loading)loading=new Promise((resolve,reject)=>{
  const script=document.createElement('script');script.src='/three.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script)
  })
