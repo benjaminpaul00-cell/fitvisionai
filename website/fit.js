@@ -1,80 +1,62 @@
 
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const [plate,film,scene,signA,signB,wall,zone,dining,hero,s1,s2,arrows,dots,modal]=['#plate','#film','.scene','#signA','#signB','#wall','#zone','#dining','#hero','#s1','#s2','#arrows','#dots','dialog'].map($)
-const diningView=$('.dining-view'),mealCopy=$('.meal-copy'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const [plate,film,scene,signA,signB,wall,zone,plans,hero,s1,s2,arrows,dots,modal]=['#plate','#film','.scene','#signA','#signB','#wall','#zone','#plans','#hero','#s1','#s2','#arrows','#dots','dialog'].map($)
+const cards=all('.plan'),elite=cards[2],reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lin=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t
 const easeOut=x=>1-(1-x)**3,easeIn=x=>x**3,easeIO=x=>x<.5?4*x**3:1-(-2*x+2)**3/2
 function show(el,op,tr,blur=0){
  Object.assign(el.style,{opacity:op,visibility:op<.01?'hidden':'visible',transform:tr,filter:blur>.01?'blur('+blur+'px)':'none'})
 }
-let S,VW,VX0,narrow,target=0,p=0,T=0,turn=0,slideMix=0,slideManual=null
+let S,VW,VX0,narrow,tight,target=0,p=0,T=0,turn=0,slideMix=0,slideManual=null
 const fx=(x,w,pad=24)=>Math.min(Math.max(x,VX0+pad),VX0+VW-w-pad)
 function resize(){
- S=Math.max(innerWidth/1600,innerHeight/900);VW=innerWidth/S;VX0=800-VW/2;narrow=VW<760
+ S=Math.max(innerWidth/1600,innerHeight/900);VW=innerWidth/S;VX0=800-VW/2;narrow=VW<760;tight=VW<700
  scene.style.transform='translate('+(-800*S)+'px,'+(-450*S)+'px) scale('+S+')'
- readScroll()
+ plans.classList.toggle('tight',tight);readScroll()
 }
 function placeSign(el,q,yoff,base,fade){
  const s=1/Math.max(.06,1-q),x=800+turn*900,y=455+yoff*s
  el.style.fontSize=base+'px'
  show(el,clamp(fade)*(1-lin(s,5.5,9)),'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+s+')',Math.max(0,s-2.6)*1.6/s)
 }
-const portrait=$('.coach-photo'),coach=$('#coaching')
-const END=18
-const smooth=x=>x*x*(3-2*x)
-// Reveal each full-bleed location as the lens passes the edge of the bay.
-function reveal(room,progress){
- const edge=140*progress-20
- room.style.maskImage=progress>=1?'none':'linear-gradient(to left,black '+(edge-20)+'%,transparent '+(edge+20)+'%)'
- room.style.visibility=progress>0?'visible':'hidden'
-}
-function travel(){
- const beat=(a,b)=>smooth(lin(T,a,b))
- const enter=beat(5.25,7.62),exit=beat(9.83,11.87),meet=beat(15.97,17.57)
- const side=enter-exit
- reveal(dining,side)
- reveal(coach,meet)
- const pan=beat(5,8.94)-beat(9.25,12.36)
- const close=beat(15.6,18)
- const still=reduced.matches
- diningView.style.transform=still?'none':'translate3d('+(13*(1-pan))+'%,0,0) scale('+(1.32-.29*pan)+')'
- portrait.style.transform=still?'none':'translate3d('+(10*(1-close))+'%,0,0) scale('+(1.34-.33*close)+')'
- const swing=beat(4.98,7.77)-beat(9.62,12.24)+beat(15.52,17.6)
- for(const bg of [film,plate])bg.style.transform='translate(-50%,-50%) translateX('+(-9*swing)+'%) scale('+(1+.21*swing)+')'
- const textIn=smooth(lin(T,8.17,8.81))*(1-smooth(lin(T,9.35,9.93)))
- const overview=smooth(lin(T,12.8,13.7))*(1-smooth(lin(T,14.5,15.14)))
- const advice=smooth(lin(T,17.14,17.91))
- dining.inert=textIn<.6
- mealCopy.style.pointerEvents=dining.inert?'none':'auto'
- show(mealCopy,textIn,'translateY('+((1-textIn)*22)+'px)')
- show(s1,overview,'translateY(-50%) scale('+(1.06-.06*overview)+')',(1-overview)*4)
- show(s2,advice,'translateY('+((1-advice)*22)+'px)')
- ;[s1,s2].forEach((el,i)=>{el.inert=(i?advice:overview)<.65;el.style.pointerEvents=el.inert?'none':'auto'})
- arrows.style.opacity=overview;arrows.inert=overview<.7
- for(const arrow of arrows.children)arrow.style.pointerEvents=arrows.inert?'none':'auto'
- dots.style.opacity=Math.max(overview,advice)
- ;[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===Number(T>15.8)))
-}
-
 function compose(){
  $('.progress i').style.transform='scaleX('+p+')'
- next.querySelector('b').textContent=T>17.8?'↑':'↓'
- sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<7?0:T<11.5?1:T<16.2?2:3)))
+ next.querySelector('b').textContent=T>9.65?'↑':'↓'
+ sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<6.15?0:T<7.85?1:T<9.08?2:3)))
  const fade=easeIn(lin(T,.1,1.35))
  show(hero,1-fade,'translateY('+fade*90+'px) scale('+(1+fade*.16)+')',fade*8)
  turn=easeIO(lin(T,2.8,4.3))
  placeSign(signA,easeIn(lin(T,0,1.65))*.93,-70,34,1)
  placeSign(signB,mix(-1.4,.93,easeIn(lin(T,1.5,3.4))),-60,30,lin(T,1.5,1.9))
- const wi=easeOut(lin(T,3.3,4.2)),wo=easeIn(lin(T,5.04,5.56))
+ const wi=easeOut(lin(T,3.3,4.2)),wo=easeIn(lin(T,6,6.6))
  show(wall,wi*(1-wo)*.92,'translate('+(fx(1040,wall.offsetWidth)-wo*420+(1-wi)*260)+'px,175px) perspective(900px) rotateY(-10deg)',(1-wi)*6+wo*8)
- const zi=easeOut(lin(T,3.95,4.3)),zo=lin(T,5.05,5.53),z=zi*(1-zo)
+ const zi=easeOut(lin(T,3.95,4.3)),zo=lin(T,5.95,6.3),z=zi*(1-zo)
  show(zone,z,'translate('+(fx(170,330)-zo*160)+'px,'+(narrow?390:330)+'px) perspective(1000px) rotateY(16deg) scale('+(.94+.06*zi)+')',(1-zi)*10+zo*12)
  zone.style.pointerEvents=z>.5?'auto':'none';zone.inert=z<=.5
  if(z<=.5)zone.classList.remove('open')
- travel()
+ const out=easeIn(lin(T,7.35,7.95)),pw=tight?360:752,fit=Math.min(1,(VW-40)/pw,620/plans.offsetHeight)
+ plans.style.visibility=T>6.15&&T<7.95?'visible':'hidden'
+ plans.style.transform='translate('+(800-pw*fit/2)+'px,'+(480-plans.offsetHeight*fit/2+out*60)+'px) scale('+(fit*(1-out*.35))+')'
+ const live=T>6.32&&T<7.78;plans.style.pointerEvents=live?'auto':'none';plans.inert=!live
+ cards.forEach((card,i)=>{
+ const start=[6.15,6.35,6.65][i],k=easeOut(lin(T,start,start+.3))
+ show(card,k*(1-lin(T,7.6,7.95)),'perspective(1200px) rotateY('+(tight?0:-9+i*4)+'deg) translateY('+((1-k)*35)+'px) scale('+(tight?1:[.93,.97,1][i])+')',(1-k)*12)
+ })
+ const oi=easeOut(lin(T,7.7,8.1)),auto=lin(T,8.85,9.3)
+ if(T<8.8)slideManual=null
+ const goal=slideManual??auto
+ slideMix+=(goal-slideMix)*(slideManual===null||reduced.matches?1:.12)
+ if(Math.abs(goal-slideMix)<.001)slideMix=goal
+ const sm=slideMix
+ show(s1,oi*(1-sm),'translateY(-50%) scale('+(1.25-.25*oi)+')',(1-oi)*14+sm*10)
+ show(s2,oi*sm,'translateY(-50%)',(1-sm)*10)
+ ;[s1,s2].forEach((el,i)=>{el.inert=oi<.5||i!==Number(sm>=.5);el.style.pointerEvents=el.inert?'none':'auto'})
+ arrows.style.opacity=lin(T,8.2,8.65);arrows.inert=T<8.55
+ for(const a of arrows.children)a.style.pointerEvents=arrows.inert?'none':'auto'
+ dots.style.opacity=oi;[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===Number(sm>=.5)))
 }
-const KEYS=[[0,0],[4.3,3.62],[5,3.8],[7.7,4.17],[10,4.28],[11.76,4.46],[13.77,5.99],[14.44,6.12],[16.4,4.47],[18,4.07]]
+const KEYS=[[0,0],[4.3,3.62],[6,3.95],[7,4.3],[7.6,4.45],[8.6,5.96],[9.8,6.12]]
 function filmTime(t){
  for(let i=1;i<KEYS.length;i++){
  const [a,b]=KEYS[i-1],[c,d]=KEYS[i]
@@ -100,7 +82,7 @@ const previews=['/copperline/plate.webp','/floor95.webp','/floor149.webp'].map(s
  const img=new Image();img.onload=wake;img.src=src;return img
 })
 function preview(){
- const i=T<3.55?0:T<12.9||T>15.59?1:2,img=previews[i]
+ const i=T<3.55?0:T<8.18?1:2,img=previews[i]
  if(!img.naturalWidth||key==='preview'+i)return
  if(i===0&&first)return
  ctx.drawImage(img,0,0,1280,720);key='preview'+i;film.style.opacity=1
@@ -119,46 +101,31 @@ function paint(){
  if(alpha){ctx.globalAlpha=alpha;ctx.drawImage(cache.get(b),0,0);ctx.globalAlpha=1}
  if(first){first=false;film.style.opacity=1;if(reduced.matches)plate.hidden=true;else film.ontransitionend=()=>plate.hidden=true}
 }
-let raf=0,last=0,layout=true,ride=null,velocity=0
+let raf=0,last=0,layout=true
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 function loop(now){
  raf=0;const dt=Math.min(.05,(now-last)/1000);last=now
- const old=p
- if(reduced.matches){p=target;velocity=0;ride=null}
- else if(ride){
-  ride.elapsed+=dt
-  const u=clamp(ride.elapsed/ride.duration)
-  p=mix(ride.from,target,(1-Math.cos(Math.PI*u))/2)
-  if(u>=1){p=target;ride=null}
- }else{
-  const d=target-p
-  const v=clamp(d*6,-.122,.122)
-  velocity+=(v-velocity)*(1-Math.exp(-dt*24))
-  p=clamp(p+velocity*dt)
-  if(Math.abs(target-p)<.00002&&Math.abs(velocity)<.0006){p=target;velocity=0}
- }
- T=p*END
+ const old=p;p=reduced.matches?target:p+(target-p)*(1-Math.exp(-dt*7))
+ if(Math.abs(p-target)<.00001)p=target
+ T=p*9.8
  if(layout||p!==old||slideManual!==null){compose();layout=false}
  paint()
- if(ride||p!==target||slideManual!==null&&slideManual!==slideMix)wake()
+ if(p!==target||slideManual!==null&&slideManual!==slideMix)wake()
 }
 const range=()=>document.documentElement.scrollHeight-innerHeight
-for(const name of ["wheel","touchstart","keydown"])addEventListener(name,()=>{ride=null},{passive:true})
 function readScroll(){target=clamp(scrollY/range());layout=true;wake()}
 addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',resize);resize()
 document.fonts.ready.then(resize)
 
-arrows.children[0].setAttribute('aria-label',all('.links [data-go]')[1].textContent)
 const demo=$('#demo'),help=$('#help'),next=$('.dot'),sections=all('.links [data-go]')
 function go(t){
- velocity=0;ride={from:p,elapsed:0,duration:.82+.60*Math.abs(t-T)}
  slideManual=null
- scrollTo(0,range()*t/END)
+ scrollTo(0,range()*t/9.8)
  readScroll()
 }
 all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))
-next.onclick=()=>go([5,9,14,18].find(x=>x>Math.max(T,target*END)+.12)??0)
-;[...arrows.children].forEach((b,i)=>b.onclick=()=>go(i?18:9))
+next.onclick=()=>go([5,7.15,8.72,9.8].find(x=>x>T+.12)??0)
+;[...arrows.children].forEach((b,i)=>b.onclick=()=>go(i?9.8:8.72))
 $('[data-help]').onclick=()=>help.showModal()
 for(const d of [demo,help]){
  d.querySelector('.close').onclick=()=>d.close()
@@ -166,7 +133,6 @@ for(const d of [demo,help]){
 }
 let model,loading
 function three(){
- if(window.THREE)return Promise.resolve()
  if(!loading)loading=new Promise((resolve,reject)=>{
  const script=document.createElement('script');script.src='/three.min.js';script.onload=resolve;script.onerror=reject;document.head.append(script)
  })
@@ -180,7 +146,7 @@ async function openDemo(index){
 all('[data-demo]').forEach(b=>b.onclick=()=>openDemo(+b.dataset.demo))
 function anchors(){
  const id=location.hash.slice(1)
- const ids={accueil:0,entrainement:5,fonctionnalites:5,nutrition:9,suivi:14,dashboard:14,coach:18}
+ const ids={accueil:0,entrainement:5,fonctionnalites:5,nutrition:7.15,suivi:8.72,dashboard:8.72,coach:9.8}
  if(Object.hasOwn(ids,id))go(ids[id])
  if(id==='questions')help.showModal()
  if(id==='appli')openDemo(0)
