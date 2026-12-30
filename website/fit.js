@@ -23,7 +23,7 @@ function placeSign(el,q,yoff,base,fade){
 const studio=$('#studio'),room=$('#room'),pair=$('#pair')
 function compose(){
  $('.progress i').style.transform='scaleX('+p+')'
- next.querySelector('b').textContent=T>9.65?'↑':'↓'
+
  sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<6.15?0:T<7.85?1:T<9.32?2:3)))
  const fade=easeIn(lin(T,.1,1.35))
  show(hero,1-fade,'translateY('+fade*90+'px) scale('+(1+fade*.16)+')',fade*8)
@@ -144,14 +144,14 @@ cards.forEach(card=>{
 })
 elite.onmouseenter=()=>{if(!tight&&T>6.4&&T<7.4)elite.classList.add('lift')}
 elite.onmouseleave=()=>elite.classList.remove('lift')
-const demo=$('#demo'),help=$('#help'),next=$('.dot'),sections=all('.links [data-go]')
+const demo=$('#demo'),help=$('#help'),sections=all('.links [data-go]')
 function go(t){
  slideManual=null
  scrollTo(0,range()*t/9.8)
  readScroll()
 }
 all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))
-next.onclick=()=>go([5,7.15,8.72,9.8].find(x=>x>T+.12)??0)
+
 ;[...arrows.children].forEach((b,i)=>b.onclick=()=>go(i?9.8:(T<9.32?7.15:8.72)))
 $('[data-help]').onclick=()=>help.showModal()
 for(const d of [demo,help]){
@@ -350,3 +350,17 @@ function showModel(T){
  document.addEventListener('visibilitychange',()=>{last=0})
  return index=>{stopped=false;last=0;t=index*duration;velocity=k=0;dirty=true;label();tick()}
 }
+
+
+all('.stores button').forEach(button=>{
+ button.onclick=()=>{
+  const label=button.querySelector('span')
+  label.textContent='Coming soon'
+  button.classList.add('soon')
+  clearTimeout(button.resetBadge)
+  button.resetBadge=setTimeout(()=>{
+   button.classList.remove('soon')
+   label.textContent=''
+  },3000)
+ }
+})
