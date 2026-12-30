@@ -1,19 +1,19 @@
 
 'use strict';
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-const [plate,film,scene,signA,signB,wall,zone,plans,hero,s1,s2,arrows,dots,modal]=['#plate','#film','.scene','#signA','#signB','#wall','#zone','#plans','#hero','#s1','#s2','#arrows','#dots','dialog'].map($)
-const cards=all('.plan'),elite=cards[2],reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const [plate,film,scene,signA,signB,wall,zone,dining,hero,s1,s2,arrows,dots,modal]=['#plate','#film','.scene','#signA','#signB','#wall','#zone','#dining','#hero','#s1','#s2','#arrows','#dots','dialog'].map($)
+const diningView=$('.dining-view'),mealCopy=$('.meal-copy'),reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lin=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t
 const easeOut=x=>1-(1-x)**3,easeIn=x=>x**3,easeIO=x=>x<.5?4*x**3:1-(-2*x+2)**3/2
 function show(el,op,tr,blur=0){
  Object.assign(el.style,{opacity:op,visibility:op<.01?'hidden':'visible',transform:tr,filter:blur>.01?'blur('+blur+'px)':'none'})
 }
-let S,VW,VX0,narrow,tight,target=0,p=0,T=0,turn=0,slideMix=0,slideManual=null
+let S,VW,VX0,narrow,target=0,p=0,T=0,turn=0,slideMix=0,slideManual=null
 const fx=(x,w,pad=24)=>Math.min(Math.max(x,VX0+pad),VX0+VW-w-pad)
 function resize(){
- S=Math.max(innerWidth/1600,innerHeight/900);VW=innerWidth/S;VX0=800-VW/2;narrow=VW<760;tight=VW<700
+ S=Math.max(innerWidth/1600,innerHeight/900);VW=innerWidth/S;VX0=800-VW/2;narrow=VW<760
  scene.style.transform='translate('+(-800*S)+'px,'+(-450*S)+'px) scale('+S+')'
- plans.classList.toggle('tight',tight);readScroll()
+ readScroll()
 }
 function placeSign(el,q,yoff,base,fade){
  const s=1/Math.max(.06,1-q),x=800+turn*900,y=455+yoff*s
@@ -35,14 +35,13 @@ function compose(){
  show(zone,z,'translate('+(fx(170,330)-zo*160)+'px,'+(narrow?390:330)+'px) perspective(1000px) rotateY(16deg) scale('+(.94+.06*zi)+')',(1-zi)*10+zo*12)
  zone.style.pointerEvents=z>.5?'auto':'none';zone.inert=z<=.5
  if(z<=.5)zone.classList.remove('open')
- const out=easeIn(lin(T,7.35,7.95)),pw=tight?360:752,fit=Math.min(1,(VW-40)/pw,620/plans.offsetHeight)
- plans.style.visibility=T>6.15&&T<7.95?'visible':'hidden'
- plans.style.transform='translate('+(800-pw*fit/2)+'px,'+(480-plans.offsetHeight*fit/2+out*60)+'px) scale('+(fit*(1-out*.35))+')'
- const live=T>6.32&&T<7.78;plans.style.pointerEvents=live?'auto':'none';plans.inert=!live
- cards.forEach((card,i)=>{
- const start=[6.15,6.35,6.65][i],k=easeOut(lin(T,start,start+.3))
- show(card,k*(1-lin(T,7.6,7.95)),'perspective(1200px) rotateY('+(tight?0:-9+i*4)+'deg) translateY('+((1-k)*35)+'px) scale('+(tight?1:[.93,.97,1][i])+')',(1-k)*12)
- })
+ const arrive=easeIO(lin(T,5.94,6.52)),depart=easeIO(lin(T,7.56,8.04))
+ const opacity=arrive*(1-depart),travel=lin(T,5.94,8.04)
+ show(dining,opacity,'none')
+ dining.inert=opacity<.7
+ diningView.style.transform=reduced.matches?'none':'translateX('+((1-arrive)*6-depart*3)+'%) scale('+(1.02+travel*.075)+')'
+ const textIn=easeOut(lin(T,6.22,6.64))
+ show(mealCopy,textIn*(1-depart),reduced.matches?'none':'translateY('+((1-textIn)*32-depart*20)+'px)')
  const oi=easeOut(lin(T,7.7,8.1)),auto=lin(T,8.85,9.3)
  if(T<8.8)slideManual=null
  const goal=slideManual??auto

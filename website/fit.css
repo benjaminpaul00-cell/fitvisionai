@@ -77,3 +77,28 @@ dialog a{color:var(--apricot)}footer,footer nav{display:flex;gap:14px;flex-wrap:
 #plans{transform-origin:0 0}
 #wall{font-size:68px}
 @media(min-width:1600px) and (min-aspect-ratio:2/1){#wall{font-size:54px}}
+#dining{position:absolute;inset:0;overflow:hidden;visibility:hidden;background:#100c08;display:flex;align-items:center}
+.dining-view,#dining:after{position:absolute;inset:0;pointer-events:none}
+.dining-view{background:url(/dining.webp) 63% 60%/cover no-repeat;transform-origin:63% 66%}
+#dining:after{content:"";background:linear-gradient(180deg,#050603aa,transparent 24%,transparent 83%,#06050270),linear-gradient(90deg,#060704d6,transparent 54%)}
+.meal-copy{position:relative;z-index:1;width:36vw;margin-left:6vw}
+.meal-copy .sub{font-size:clamp(12px,1vw,16px)}
+.meal-copy h2{font-size:min(5.1vw,9vh);margin:20px 0;line-height:.98}
+.meal-copy p{font-size:clamp(16px,1.34vw,24px);line-height:1.48;color:#ffffffe3;max-width:34ch;text-wrap:pretty}
+.meal-actions{margin-top:28px;display:flex;align-items:center;gap:1.4vw;font:500 clamp(14px,1.1vw,20px) Outfit;flex-wrap:wrap}
+.meal-actions .pill{font-size:inherit;padding:0 1.2em;height:3em}
+.meal-actions button:not(.pill){border-bottom:1px solid #ffffff88;padding:6px 0}
+.meal-actions button:not(.pill):hover{color:var(--apricot)}
+@media(max-aspect-ratio:6/5){
+#dining{align-items:end}
+.dining-view{inset:0 0 auto;height:66%;background-position:72% 67%}
+#dining:after{background:linear-gradient(#050604c9,transparent 23%,transparent 44%,#100c08 66%)}
+.meal-copy{width:90%;margin:0 5% max(90px,12vh)}
+.meal-copy h2{font-size:min(9vw,6vh);margin:10px 0}
+.meal-copy p{font-size:clamp(14px,2vh,21px);max-width:44ch;line-height:1.35}
+.meal-actions{gap:4vw;margin-top:16px}
+}
+@media(max-width:480px){.meal-actions{font-size:clamp(12px,3.45vw,15px);gap:3vw}.meal-copy{margin-bottom:11vh}.meal-copy p{font-size:clamp(14px,1.94vh,18px)}}
+@media(max-height:700px) and (orientation:portrait){.meal-copy{margin-bottom:75px}.dining-view{height:60%}#dining:after{background:linear-gradient(#050604cc,transparent 25%,transparent 40%,#100c08 60%)}}
+@media(max-height:550px) and (orientation:landscape){.meal-copy{width:46%;margin:5vh 0 0 4vw}.meal-copy h2{margin:8px 0}.meal-copy p{font-size:14px}.meal-actions{font-size:12px;margin-top:10px}}
+@media(max-aspect-ratio:6/5){body:has(#dining:not([inert])) .dot{bottom:15px}body:has(#dining:not([inert])) .dot span{display:none}body:has(#dining:not([inert])) .dot b{width:35px;height:35px}}
