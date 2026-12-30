@@ -20,10 +20,11 @@ function placeSign(el,q,yoff,base,fade){
  el.style.fontSize=base+'px'
  show(el,clamp(fade)*(1-lin(s,5.5,9)),'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+s+')',Math.max(0,s-2.6)*1.6/s)
 }
+const studio=$('#studio'),room=$('#room'),pair=$('#pair')
 function compose(){
  $('.progress i').style.transform='scaleX('+p+')'
  next.querySelector('b').textContent=T>9.65?'↑':'↓'
- sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<6.15?0:T<7.85?1:T<9.08?2:3)))
+ sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<6.15?0:T<7.85?1:T<9.32?2:3)))
  const fade=easeIn(lin(T,.1,1.35))
  show(hero,1-fade,'translateY('+fade*90+'px) scale('+(1+fade*.16)+')',fade*8)
  turn=easeIO(lin(T,2.8,4.3))
@@ -44,20 +45,32 @@ function compose(){
  const start=[6.15,6.35,6.75][i],k=easeOut(lin(T,start,start+.3))
  show(card,k*(1-lin(T,7.6,7.95)),'perspective(1200px) rotateY(-16deg) translateY('+((1-k)*30)+'px) scale('+[.78,.89,1][i]+')',(1-k)*12)
  })
- const oi=easeOut(lin(T,7.7,8.1)),auto=lin(T,8.85,9.3)
- if(T<8.8)slideManual=null
- const goal=slideManual??auto
- slideMix+=(goal-slideMix)*(slideManual===null||reduced.matches?1:.12)
- if(Math.abs(goal-slideMix)<.001)slideMix=goal
- const sm=slideMix
- show(s1,oi*(1-sm),'translateY(-50%) scale('+(1.25-.25*oi)+')',(1-oi)*14+sm*10)
- show(s2,oi*sm,'translateY(-50%)',(1-sm)*10)
- ;[s1,s2].forEach((el,i)=>{el.inert=oi<.5||i!==Number(sm>=.5);el.style.pointerEvents=el.inert?'none':'auto'})
- arrows.style.opacity=lin(T,8.2,8.65);arrows.inert=T<8.55
+ const smooth=x=>x*x*(3-2*x)
+ const arrival=smooth(lin(T,7.36,8.68)),exit=smooth(lin(T,8.91,9.75))
+ const distance=1-arrival-exit
+ const lift=arrival*(1-exit)
+ studio.style.transform='translate3d('+distance*112+'%,0,0)'
+ room.style.transform='translateX('+(-distance*innerWidth*.18)+'px) scale('+(1+.065*lift)+')'
+ pair.style.transform='translateX('+distance*innerWidth*.23+'px) scale('+(1-.12*Math.abs(distance))+')'
+ for(const el of [film,plate])el.style.transform='translate(-50%,-50%) translateX('+((exit>0?1:-1)*lift*innerWidth*.69)+'px) scale('+(1+lift*.34)+')'
+ const advice=smooth(lin(T,8.28,8.68))*(1-smooth(lin(T,8.94,9.26)))
+ const progress=smooth(lin(T,9.41,9.78))
+ $('#over').classList.toggle('mentoring',T<9.32)
+ show(s2,advice,'translateY(-50%) translateX('+(-24*(1-advice))+'px)')
+ show(s1,progress,'translateY(-50%) scale('+(1.1-.1*progress)+')')
+ for(const [el,v] of [[s2,advice],[s1,progress]]){
+   el.inert=v<.65;el.style.pointerEvents=el.inert?'none':'auto'
+ }
+ const oi=Math.max(advice,progress),sm=progress
+ const labels=sections.map(btn=>btn.textContent)
+ arrows.children[0].setAttribute('aria-label',labels[T<9.32?1:2])
+ arrows.children[1].setAttribute('aria-label',labels[3])
+ arrows.children[1].hidden=T>=9.32
+ arrows.style.opacity=oi;arrows.inert=oi<.6
  for(const a of arrows.children)a.style.pointerEvents=arrows.inert?'none':'auto'
  dots.style.opacity=oi;[...dots.children].forEach((d,i)=>d.classList.toggle('active',i===Number(sm>=.5)))
 }
-const KEYS=[[0,0],[4.3,3.62],[6,3.95],[7,4.3],[7.6,4.45],[8.6,5.96],[9.8,6.12]]
+const KEYS=[[0,0],[4.3,3.62],[6,3.95],[7,4.3],[7.6,4.45],[8.6,4.65],[9.05,5.1],[9.8,6.12]]
 function filmTime(t){
  for(let i=1;i<KEYS.length;i++){
  const [a,b]=KEYS[i-1],[c,d]=KEYS[i]
@@ -83,7 +96,7 @@ const previews=['/copperline/plate.webp','/floor95.webp','/floor149.webp'].map(s
  const img=new Image();img.onload=wake;img.src=src;return img
 })
 function preview(){
- const i=T<3.55?0:T<8.18?1:2,img=previews[i]
+ const i=T<3.55?0:T<8.8?1:2,img=previews[i]
  if(!img.naturalWidth||key==='preview'+i)return
  if(i===0&&first)return
  ctx.drawImage(img,0,0,1280,720);key='preview'+i;film.style.opacity=1
@@ -106,7 +119,11 @@ let raf=0,last=0,layout=true
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 function loop(now){
  raf=0;const dt=Math.min(.05,(now-last)/1000);last=now
- const old=p;p=reduced.matches?target:p+(target-p)*(1-Math.exp(-dt*7))
+ const old=p
+ const speed=(p>.724 || (p>.65 && target>.76)) ? .095 : 2
+ const delta=(target-p)*(1-Math.exp(-dt*7))
+ p=reduced.matches?target:p+clamp(delta,-dt*speed,dt*speed)
+ if(!reduced.matches&&old<.729&&p>.729)p=.729
  if(Math.abs(p-target)<.00001)p=target
  T=p*9.8
  if(layout||p!==old||slideManual!==null){compose();layout=false}
@@ -135,7 +152,7 @@ function go(t){
 }
 all('[data-go]').forEach(b=>b.onclick=()=>go(+b.dataset.go))
 next.onclick=()=>go([5,7.15,8.72,9.8].find(x=>x>T+.12)??0)
-;[...arrows.children].forEach((b,i)=>b.onclick=()=>go(i?9.8:8.72))
+;[...arrows.children].forEach((b,i)=>b.onclick=()=>go(i?9.8:(T<9.32?7.15:8.72)))
 $('[data-help]').onclick=()=>help.showModal()
 for(const d of [demo,help]){
  d.querySelector('.close').onclick=()=>d.close()
@@ -156,7 +173,7 @@ async function openDemo(index){
 all('[data-demo]').forEach(b=>b.onclick=()=>openDemo(+b.dataset.demo))
 function anchors(){
  const id=location.hash.slice(1)
- const ids={accueil:0,entrainement:5,fonctionnalites:5,nutrition:7.15,suivi:8.72,dashboard:8.72,coach:9.8}
+ const ids={accueil:0,entrainement:5,fonctionnalites:5,nutrition:7.15,suivi:9.8,dashboard:9.8,coach:8.72}
  if(Object.hasOwn(ids,id))go(ids[id])
  if(id==='questions')help.showModal()
  if(id==='appli')openDemo(0)
