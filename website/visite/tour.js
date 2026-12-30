@@ -26,19 +26,18 @@ const smooth=x=>x*x*(3-2*x)
 
 function travel(){
  const beat=(a,b)=>smooth(lin(T,a,b))
- const ar=innerWidth/innerHeight, mobile=ar<.86
- const phases=[beat(0,5),beat(5,9),beat(9,14),beat(14,18)]
- const curve=values=>phases.reduce((v,k,i)=>v+k*(values[i+1]-values[i]),values[0])
- const aspect=plate.naturalWidth/plate.naturalHeight||3
- const height=Math.max(innerWidth/aspect,innerHeight*curve(mobile?[1,1.1,.68,1,.64]:[1,1.22,1.62,1.28,1.17]))
- const width=height*aspect
- const focus=curve(mobile?[.098,.144,.351,.585,.83]:[.098,.144,.351,.585,.83])
- const center=curve(mobile?[.5,.5,.5,.5,.5]:[.5,.58,.66,.65,.69])
- if(mobile)plate.style.maskImage="linear-gradient(transparent,black 14%,black 87%,transparent)"
- else plate.style.maskImage="none"
- const x=clamp(innerWidth*center-width*focus,innerWidth-width,0)
- const y=(innerHeight-height)*curve(mobile?[.5,.54,.08,.55,.39]:[.5,.54,1,.55,.12])
- plate.style.transform='translate3d('+x+'px,'+y+'px,0) scale('+height/innerHeight+')'
+ const desktop=innerWidth/innerHeight>1.07
+ const meal=beat(7.32,8.98)-beat(9.27,10.8),scale=beat(12,13.95)-beat(14.28,15.95),coachZoom=beat(15.2,17.95)
+ const stop=meal+scale+coachZoom
+ const zoom=desktop?1+.24*meal+.16*scale+.18*coachZoom:1-.24*meal-.29*scale-.34*coachZoom
+ const shift=desktop?11.7*meal+7.7*scale+8.6*coachZoom:0
+ const width=Math.max(innerWidth,innerHeight*1.5),height=width/1.5
+ const lift=desktop?0:innerHeight*(.077*meal+.013*scale+.012*coachZoom)
+ const offY=desktop?height*((.16+Math.max(0,innerWidth/innerHeight-1.72)*.096)*(coachZoom+scale)):0
+ for(const el of [plate,film]){
+  el.style.width=width+'px';el.style.height=height+'px'
+  el.style.transform='translate('+(-50+shift)+'%,-50%) translateY('+(offY-lift)+'px) scale('+zoom+')'
+ }
  dining.style.visibility=coach.style.visibility='visible'
  const textIn=smooth(lin(T,8.17,8.81))*(1-smooth(lin(T,9.35,9.93)))
  const overview=smooth(lin(T,12.8,13.7))*(1-smooth(lin(T,14.5,15.14)))
@@ -73,10 +72,11 @@ function compose(){
  travel()
 }
 let raf=0,last=0,layout=true,ride=null,velocity=0
+const ready=reel(film,()=>{layout=true;wake()})
 function wake(){if(!raf)raf=requestAnimationFrame(loop)}
 function loop(now){
  raf=0;const dt=Math.min(.05,(now-last)/1000);last=now
- const old=p
+ const old=p,previous=ride&&{...ride}
  if(reduced.matches){p=target;velocity=0;ride=null}
  else if(ride){
   ride.elapsed+=dt
@@ -85,10 +85,13 @@ function loop(now){
   if(u>=1){p=target;ride=null}
  }else{
   const d=target-p
-  const v=clamp(d*6,-.122,.122)
+  const v=clamp(d*6,-.103,.103)
   velocity+=(v-velocity)*(1-Math.exp(-dt*24))
   p=clamp(p+velocity*dt)
   if(Math.abs(target-p)<.00002&&Math.abs(velocity)<.0006){p=target;velocity=0}
+ }
+ if(!ready(p*END)){
+  ride=previous;p=old;velocity=0;return
  }
  T=p*END
  if(layout||p!==old||slideManual!==null){compose();layout=false}
@@ -104,7 +107,7 @@ document.fonts.ready.then(resize)
 arrows.children[0].setAttribute('aria-label',all('.links [data-go]')[1].textContent)
 const demo=$('#demo'),help=$('#help'),next=$('.dot'),sections=all('.links [data-go]')
 function go(t){
- velocity=0;ride={from:p,elapsed:0,duration:.82+.60*Math.abs(t-T)}
+ velocity=0;ride={from:p,elapsed:0,duration:.92+.71*Math.abs(t-T)}
  slideManual=null
  scrollTo(0,range()*t/END)
  readScroll()

@@ -1,5 +1,3 @@
-#film,.dining-view,.coach-photo,#dining:after,.edge,.sign{display:none}
-#plate{position:absolute;left:0;top:0;height:100%;width:auto;max-width:none;background:none;transform-origin:0 0;will-change:transform;filter:none}
 #coaching,#dining{background:transparent;pointer-events:none}
 .vignette{background:linear-gradient(#0c0602af,transparent 25%),linear-gradient(90deg,#0c0602ac,transparent 55%),linear-gradient(transparent 67%,#080502ad)}
 #over{left:24%;width:43vw}
@@ -9,4 +7,24 @@
 .vignette{background:linear-gradient(#060404d9,transparent 27%,transparent 45%,#0d0906dd 76%,#090401)}
 #over{left:50%;width:90vw;top:72%}
 #over h2{font-size:10vw}
+}
+.dining-view,.coach-photo,#dining:after,.edge,.sign,#wall{display:none}
+#gym{background:#0e0905}
+#plate,#film{position:absolute;left:50%;top:50%;width:max(100vw,150vh);height:max(66.667vw,100vh);max-width:none;background:none;filter:none;transform:translate(-50%,-50%)}
+#film{opacity:0;transition:none}
+#buffer{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);font:500 12px Outfit;color:white;z-index:10;padding:6px 14px;border-radius:40px;background:#100b09c9;white-space:nowrap}
+#zone{background:linear-gradient(140deg,#23190fea,#10110fbd)}
+@media(max-aspect-ratio:1/1){
+ #zone{transform:translate(630px,445px) !important;max-width:340px}
+ #coaching #s2,.meal-copy{margin-bottom:11vh}
+ #over{top:73%}
+}
+#plate,#film{mask-image:linear-gradient(transparent,#000 8%,#000 91%,transparent)}
+#gym{background:linear-gradient(#100b08,#29190e 45%,#0b0805)}
+#over h2{margin:0}
+@media(max-aspect-ratio:1/1){
+ #over{top:74%}
+ #over h2{font-size:min(8.7vw,4.7vh);line-height:.93}
+ #over p{font-size:min(3.7vw,2.05vh);margin:.65em auto}
+ #over .pill{margin-top:0}
 }
