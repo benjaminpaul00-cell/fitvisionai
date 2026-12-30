@@ -100,12 +100,11 @@ dialog a{color:var(--apricot)}footer,footer nav{display:flex;gap:14px;flex-wrap:
 }
 #arrows button[hidden]{display:none} @media(min-aspect-ratio:1/1){#over.mentoring h2{font-size:min(4.15vw,8vh)}}
 
-.stores{--badge:min(12vw,6.5vh,56px);display:flex;justify-content:center;gap:calc(var(--badge)*.25);margin:clamp(12px,3vh,30px) auto 0}
+.stores{--badge:min(14vw,7vh,64px);display:flex;justify-content:center;gap:calc(var(--badge)*.12);margin:clamp(12px,3vh,30px) auto 0}
 .stores button{position:relative;flex:none;height:var(--badge);border-radius:calc(var(--badge)*.16);overflow:hidden;color:white;background:black}
-.stores .play-store{aspect-ratio:564/168}
-.stores .ios-store{aspect-ratio:119.66407/40}
-.stores img{display:block;width:100%;height:100%}
-.play-store img{position:absolute;width:114.54%;height:148.81%;top:-24.405%;left:-7.27%}
+.stores button{width:calc(var(--badge)*3);border-radius:calc(var(--badge)*.15)}
+.stores img{position:absolute;max-width:none;width:305.7325%;height:515.924%;top:-207.803%;left:-50.955%}
+.stores .play-store img{left:-154.777%}
 .stores button:focus-visible{outline:3px solid var(--apricot);outline-offset:4px}
 .stores .soon img{visibility:hidden}
 .stores .soon span{position:absolute;inset:0;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--apricot);border-radius:inherit;font:600 calc(var(--badge)*.34) Outfit,sans-serif;color:var(--apricot)}
