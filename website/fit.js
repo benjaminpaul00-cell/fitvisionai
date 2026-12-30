@@ -11,7 +11,7 @@ function show(el,op,tr,blur=0){
 let S,VW,VX0,narrow,tight,target=0,p=0,T=0,turn=0,slideMix=0,slideManual=null
 const fx=(x,w,pad=24)=>Math.min(Math.max(x,VX0+pad),VX0+VW-w-pad)
 function resize(){
- S=Math.max(innerWidth/1600,innerHeight/900);VW=innerWidth/S;VX0=800-VW/2;narrow=VW<760;tight=VW<700
+ S=Math.max(innerWidth/1600,innerHeight/900);VW=innerWidth/S;VX0=800-VW/2;narrow=VW<760;tight=VW<560
  scene.style.transform='translate('+(-800*S)+'px,'+(-450*S)+'px) scale('+S+')'
  plans.classList.toggle('tight',tight);readScroll()
 }
@@ -35,13 +35,14 @@ function compose(){
  show(zone,z,'translate('+(fx(170,330)-zo*160)+'px,'+(narrow?390:330)+'px) perspective(1000px) rotateY(16deg) scale('+(.94+.06*zi)+')',(1-zi)*10+zo*12)
  zone.style.pointerEvents=z>.5?'auto':'none';zone.inert=z<=.5
  if(z<=.5)zone.classList.remove('open')
- const out=easeIn(lin(T,7.35,7.95)),pw=tight?360:752,fit=Math.min(1,(VW-40)/pw,620/plans.offsetHeight)
+ const out=easeIn(lin(T,7.35,7.95)),pw=tight?440:692,fit=Math.min(1,(VW-100)/pw)
  plans.style.visibility=T>6.15&&T<7.95?'visible':'hidden'
- plans.style.transform='translate('+(800-pw*fit/2)+'px,'+(480-plans.offsetHeight*fit/2+out*60)+'px) scale('+(fit*(1-out*.35))+')'
- const live=T>6.32&&T<7.78;plans.style.pointerEvents=live?'auto':'none';plans.inert=!live
+ plans.style.transform='translate('+(fx(250,pw*fit,20)-out*40)+'px,'+(250+out*60+(1-fit)*120)+'px) scale('+(fit*(1-out*.45))+')'
+ const live=T>6.4&&T<7.4;plans.style.pointerEvents=live?'auto':'none';plans.inert=!live
+ if(!live)cards.forEach(c=>c.classList.remove('lift','front'))
  cards.forEach((card,i)=>{
- const start=[6.15,6.35,6.65][i],k=easeOut(lin(T,start,start+.3))
- show(card,k*(1-lin(T,7.6,7.95)),'perspective(1200px) rotateY('+(tight?0:-9+i*4)+'deg) translateY('+((1-k)*35)+'px) scale('+(tight?1:[.93,.97,1][i])+')',(1-k)*12)
+ const start=[6.15,6.35,6.75][i],k=easeOut(lin(T,start,start+.3))
+ show(card,k*(1-lin(T,7.6,7.95)),'perspective(1200px) rotateY(-16deg) translateY('+((1-k)*30)+'px) scale('+[.78,.89,1][i]+')',(1-k)*12)
  })
  const oi=easeOut(lin(T,7.7,8.1)),auto=lin(T,8.85,9.3)
  if(T<8.8)slideManual=null
@@ -117,6 +118,15 @@ function readScroll(){target=clamp(scrollY/range());layout=true;wake()}
 addEventListener('scroll',readScroll,{passive:true});addEventListener('resize',resize);resize()
 document.fonts.ready.then(resize)
 
+function selectMeal(card){
+ cards.forEach(c=>c.classList.toggle('front',tight&&c===card))
+}
+cards.forEach(card=>{
+ card.addEventListener('click',()=>selectMeal(card))
+ card.onfocusin=()=>selectMeal(card)
+})
+elite.onmouseenter=()=>{if(!tight&&T>6.4&&T<7.4)elite.classList.add('lift')}
+elite.onmouseleave=()=>elite.classList.remove('lift')
 const demo=$('#demo'),help=$('#help'),next=$('.dot'),sections=all('.links [data-go]')
 function go(t){
  slideManual=null
