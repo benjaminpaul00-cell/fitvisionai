@@ -20,25 +20,36 @@ function placeSign(el,q,yoff,base,fade){
  el.style.fontSize=base+'px'
  show(el,clamp(fade)*(1-lin(s,5.5,9)),'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+s+')',Math.max(0,s-2.6)*1.6/s)
 }
-const walk=$('#walk'),coach=$('#coaching')
+const portrait=$('.coach-photo'),coach=$('#coaching')
 const END=18
 const smooth=x=>x*x*(3-2*x)
-let renderTour
+// Reveal each full-bleed location as the lens passes the edge of the bay.
+function reveal(room,progress){
+ const edge=140*progress-20
+ room.style.maskImage=progress>=1?'none':'linear-gradient(to left,black '+(edge-20)+'%,transparent '+(edge+20)+'%)'
+ room.style.visibility=progress>0?'visible':'hidden'
+}
 function travel(){
- if(renderTour){
-  if(T>4.2)renderTour(Math.max(T,5))
-  walk.style.opacity=smooth(lin(T,4.54,5))
- }
+ const beat=(a,b)=>smooth(lin(T,a,b))
+ const enter=beat(5.25,7.62),exit=beat(9.83,11.87),meet=beat(15.97,17.57)
+ const side=enter-exit
+ reveal(dining,side)
+ reveal(coach,meet)
+ const pan=beat(5,8.94)-beat(9.25,12.36)
+ const close=beat(15.6,18)
+ const still=reduced.matches
+ diningView.style.transform=still?'none':'translate3d('+(13*(1-pan))+'%,0,0) scale('+(1.32-.29*pan)+')'
+ portrait.style.transform=still?'none':'translate3d('+(10*(1-close))+'%,0,0) scale('+(1.34-.33*close)+')'
+ const swing=beat(4.98,7.77)-beat(9.62,12.24)+beat(15.52,17.6)
+ for(const bg of [film,plate])bg.style.transform='translate(-50%,-50%) translateX('+(-9*swing)+'%) scale('+(1+.21*swing)+')'
  const textIn=smooth(lin(T,8.17,8.81))*(1-smooth(lin(T,9.35,9.93)))
  const overview=smooth(lin(T,12.8,13.7))*(1-smooth(lin(T,14.5,15.14)))
- const advice=smooth(lin(T,17.27,17.94))
- show(dining,renderTour?textIn:smooth(lin(T,6,8))*(1-smooth(lin(T,10,12.7))),'none')
- show(coach,renderTour?advice:smooth(lin(T,15.3,17.4)),'none')
+ const advice=smooth(lin(T,17.14,17.91))
  dining.inert=textIn<.6
  mealCopy.style.pointerEvents=dining.inert?'none':'auto'
- show(mealCopy,renderTour?1:textIn,'translateY('+((1-textIn)*22)+'px)')
+ show(mealCopy,textIn,'translateY('+((1-textIn)*22)+'px)')
  show(s1,overview,'translateY(-50%) scale('+(1.06-.06*overview)+')',(1-overview)*4)
- show(s2,renderTour?1:advice,'translateY('+((1-advice)*22)+'px)')
+ show(s2,advice,'translateY('+((1-advice)*22)+'px)')
  ;[s1,s2].forEach((el,i)=>{el.inert=(i?advice:overview)<.65;el.style.pointerEvents=el.inert?'none':'auto'})
  arrows.style.opacity=overview;arrows.inert=overview<.7
  for(const arrow of arrows.children)arrow.style.pointerEvents=arrows.inert?'none':'auto'
@@ -63,12 +74,7 @@ function compose(){
  if(z<=.5)zone.classList.remove('open')
  travel()
 }
-try{
- renderTour=window.makeTour(window.THREE,walk,()=>{layout=true;wake()})
- renderTour(5)
- document.body.classList.add('tracking')
-}catch(e){renderTour=null;console.warn(e)}
-const KEYS=renderTour?[[0,0],[4.3,3.62],[5,3.8],[18,3.8]]:[[0,0],[4.3,3.62],[6,3.95],[10.5,4.04],[12,4.45],[13.75,5.96],[14.5,6.12],[15.92,4.45],[18,4.12]]
+const KEYS=[[0,0],[4.3,3.62],[5,3.8],[7.7,4.17],[10,4.28],[11.76,4.46],[13.77,5.99],[14.44,6.12],[16.4,4.47],[18,4.07]]
 function filmTime(t){
  for(let i=1;i<KEYS.length;i++){
  const [a,b]=KEYS[i-1],[c,d]=KEYS[i]
@@ -94,7 +100,7 @@ const previews=['/copperline/plate.webp','/floor95.webp','/floor149.webp'].map(s
  const img=new Image();img.onload=wake;img.src=src;return img
 })
 function preview(){
- const i=T<3.55?0:T<12.9||T>15.23?1:2,img=previews[i]
+ const i=T<3.55?0:T<12.9||T>15.59?1:2,img=previews[i]
  if(!img.naturalWidth||key==='preview'+i)return
  if(i===0&&first)return
  ctx.drawImage(img,0,0,1280,720);key='preview'+i;film.style.opacity=1
