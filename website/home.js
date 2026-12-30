@@ -6,7 +6,7 @@ document.querySelectorAll('.features details').forEach((el,i)=>el.addEventListen
  }
 }));
 function showModel(T){
- const host=document.querySelector('#scene'),zoom=document.querySelector('#zoom'),pause=document.querySelector('#pause')
+ const host=document.querySelector('#scene'),pause=document.querySelector('#pause')
  if(!T)return
  let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true})}catch{host.classList.add("flat")}
  const world=new T.Scene(),cam=new T.PerspectiveCamera(32,1,.1,40),phone=new T.Group()
@@ -37,103 +37,120 @@ function showModel(T){
  const panel=document.createElement('canvas');panel.width=720;panel.height=1560
  const c=panel.getContext('2d');c.scale(2,2)
  const tex=new T.CanvasTexture(panel)
- const workout=new Image(),food=new Image(),logo=new Image()
- let page=2,water=750,sets=0,hold=0,next=performance.now()+4100,dirty=true,elapsed=0,previous='',slide=0
  const ink='#112e3c',green='#007962'
  function box(x,y,w,h,col,r=19){c.fillStyle=col;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
  function txt(s,x,y,size=18,color=ink,align='left'){c.fillStyle=color;c.font='bold '+size+'px Arial';c.textAlign=align;c.fillText(s,x,y,345-x+(align==='center'?x:0))}
  function photo(img,x,y,w,h){if(!img.naturalWidth)return;c.save();c.beginPath();c.roundRect(x,y,w,h,14);c.clip();c.drawImage(img,x,y,w,h);c.restore()}
- function go(i,manual=false){
- if(manual)hold=performance.now()+12000
- next=performance.now()+4100;slide=stopped?0:1;page=i;dirty=true;tick()}
- function paint(now,dt){
- if(!stopped&&drag===null&&now>=Math.max(hold,next)&&!macro)go((page+1)%3)
- if(!stopped&&page===2&&sets<3)elapsed+=dt
- const sec=Math.floor(elapsed),key=[page,water,sets,sec].join('-')
- if(!dirty&&key===previous&&!slide)return
- previous=key;dirty=false
+ const names=[
+ L('Your workout','Ta séance','Tu rutina'),L('Target muscles','Muscles ciblés','Músculos'),
+ L('Exercises','Exercices','Ejercicios'),L('Weekly progress','Progression','Progreso'),
+ L('Meal camera','Photo du repas','Foto de comida'),L('Meal analysis','Analyse du repas','Análisis del plato'),
+ L('Barcode scanner','Code-barres','Código de barras'),L('Daily menu','Menu du jour','Menú del día'),
+ L('Hydration','Hydratation','Hidratación'),L('Today','Aujourd’hui','Hoy')]
+ const assets={}
+ const caption=document.querySelector('#controls span')
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+ let stopped=false,t=0,last=0,raf=0,dirty=true,shown=-1
+ const duration=4
+ function paint(i,u){
+ const frame=i*100+Math.floor(u*52)
+ if(!dirty&&shown===frame)return
+ dirty=false;shown=frame
+ host.dataset.page=i
+ caption.textContent=String(i+1).padStart(2,'0')+' / 10   '+names[i].toUpperCase()
+ const p=Math.min(1,Math.max(0,(u-.15)*1.7)),f=1-(1-p)**3
  const grad=c.createLinearGradient(0,0,280,760);grad.addColorStop(0,'#dffbe5');grad.addColorStop(1,'#c8f1fa')
  box(0,0,360,780,grad,0);txt('9:41',22,26,14);box(302,16,30,11,ink,4)
- photo(logo,17,47,34,34);txt('FitVision AI',59,72,21,green)
- c.save();c.translate(0,slide*45);c.globalAlpha=1-.7*slide;slide=Math.max(0,slide-dt*3.7);dirty=slide===0&&c.globalAlpha<1
- txt([L('Today',"Aujourd’hui",'Hoy'),tabs[1],L('Your workout','Ta séance','Tu rutina')][page],18,126,31)
- if(page===2){
- photo(workout,18,147,324,216)
- txt(L('3/4  Sit-up','3/4  Redressement assis','3/4  Abdominales'),18,403,24)
- box(16,428,328,139,'#ffffffdf')
- txt('00:'+String(Math.floor(sec/60)%60).padStart(2,'0')+':'+String(sec%60).padStart(2,'0'),180,495,46,ink,'center')
- txt(sets+L(' of 3 sets',' sur 3 séries',' de 3 series'),180,536,20,green,'center')
- }else{
- box(16,149,328,193,'#ffffffec')
- txt('1 260 kcal',33,200,32)
- box(33,221,294,9,'#dfefeb');box(33,221,182,9,green)
- ;[L('Protein','Protéines','Proteínas'),L('Carbs','Glucides','Carbos'),L('Fat','Lipides','Grasas')].forEach((v,i)=>{txt(v,79+101*i,268,16,ink,'center');txt([67,147,45][i]+' g',79+101*i,305,23,green,'center')})
- if(page===1){photo(food,18,365,324,141);txt(L('Apple oatmeal','Gruau aux pommes','Avena con manzana'),18,547,23)}
- else{box(16,365,328,202,'#ffffffdf');txt(L('Hydration','Hydratation','Hidratación'),34,410,22);txt(water+' ml',34,470,39,green)
- for(let i=0;i<8;i++)box(33+i*37,500,30,37,i<water/250?'#1bb8d5':'#dceff2',8)}
+ photo(assets.icon,17,47,34,34);txt('FitVision AI',59,72,21,green)
+ c.save()
+ if(!still){c.globalAlpha=Math.min(1,t<.15?1:u*12,(1-u)*14);c.translate(45*(1-c.globalAlpha)*(u<.5?1:-1),0)}
+ txt(names[i],18,127,30)
+ function center(s,y,size=20,col=ink){txt(s,180,y,size,col,'center')}
+ function action(s){box(16,595,328,65,green,32);center(s,636,20,'white')}
+ function progress(y,v){box(34,y,292,11,'#d4e9e8');if(v>0)box(34,y,292*v,11,green)}
+ function scan(y,h){
+ const line=y+15+(h-30)*(.5-.5*Math.cos(u*10))
+ box(31,line-7,298,17,'#caff4044',7);box(31,line,298,3,'#caff40')
  }
- box(16,591,328,65,green,32)
- txt([L('Water','Eau','Agua')+'  +250 ml',L('Start workout','Lancer la séance','Iniciar rutina'),sets===3?L('Restart','Recommencer','Reiniciar'):L('Complete set','Valider la série','Completar serie')][page],180,631,21,'white','center')
+ const kcal=' kcal'
+ if(i===0){
+ photo(assets.exercise,18,147,324,216)
+ txt(L('3/4  Sit-up','3/4  Redressement assis','3/4  Abdominales'),18,403,23)
+ box(16,428,328,139,'#ffffffdf')
+ center('00:01:'+Math.floor(25+4*u),490,44)
+ center((u>.55?2:1)+L(' of 3 sets',' sur 3 séries',' de 3 series'),530,20,green)
+ progress(545,u>.55?2/3:1/3);action(L('Complete set','Valider la série','Completar serie'))
+ }else if(i===1){
+ box(16,150,328,420,'#edf9f6');photo(assets.muscles,80,159,200,401)
+ c.beginPath();c.arc(180,268,43+10*Math.sin(9*u),0,Math.PI*2);c.strokeStyle='#00aa8388';c.lineWidth=3;c.stroke()
+ action(L('Chest','Pectoraux','Pectorales'))
+ }else if(i===2){
+ const labels=[L('Floor press','Développé au sol','Press de suelo'),L('Around the world','Tour du monde','Vuelta al mundo'),L('Bench press','Développé couché','Press de banca'),L('Guillotine press','Développé guillotine','Press guillotina'),L('Incline press','Développé incliné','Press inclinado')]
+ c.save();c.beginPath();c.rect(0,145,360,523);c.clip()
+ labels.forEach((v,j)=>{const y=150+j*131-f*135;box(15,y,330,118,'#fffffff0');photo(assets['lift'+j],25,y+10,88,98);txt(v,125,y+49,18);txt(j<2?L('Dumbbells','Haltères','Mancuernas'):L('Barbell','Barre','Barra'),125,y+81,16,green)})
+ c.restore()
+ }else if(i===3){
+ box(16,150,328,290,'#fff');txt(L('Training volume','Volume soulevé','Volumen de carga'),32,190,20)
+ txt(Math.round(4820*f)+' kg',32,240,35,green)
+ ;[74,100,49,117,82,105,142].forEach((v,j)=>box(35+j*43,412-v*f,28,Math.max(1,v*f),j===6?green:'#a5e8ce',8))
+ box(16,459,328,112,'#ffffffde');center('04    /    05',513,32);center(L('Workouts','Séances','Rutinas'),544,18,green);action(L('View history','Voir l’historique','Ver historial'))
+ }else if(i===4||i===6){
+ photo(i===4?assets.meal:assets.barcode,16,158,328,328);scan(158,328)
+ center(i===4?L('Meal scan','Scan du repas','Escaneo del plato'):L('Product scan','Scan du produit','Escaneo del producto'),541,24)
+ action(u>.73?'✓  '+L('Detected','Détecté','Detectado'):L('Scanning…','Analyse…','Analizando…'))
+ }else if(i===5){
+ photo(assets.meal,70,146,220,220);center(L('Chicken, rice & broccoli','Poulet, riz et brocoli','Pollo, arroz y brócoli'),402,21)
+ box(16,424,328,147,'white');center('≈ '+Math.round(516*f)+kcal,486,39,green)
+ center(L('Protein','Protéines','Proteínas')+'  42 g',537,21);action(L('Add to diary','Ajouter au journal','Añadir al diario'))
+ }else if(i===7){
+ ;[assets.oats,assets.lentils,assets.rice].forEach((img,j)=>{
+ const y=151+j*171;photo(img,17,y,326,117);txt([L('Oatmeal','Gruau','Avena'),L('Lentils','Lentilles','Lentejas'),L('Rice & beans','Riz et haricots','Arroz y frijoles')][j],21,y+144,19);txt([310,450,500][j]+kcal,247,y+144,17,green)})
+ }else if(i===8){
+ box(16,150,328,420,'#ffffffed')
+ const count=3+Math.round(3*p)
+ center(count*250+' ml',232,43,green)
+ for(let j=0;j<8;j++){let x=49+71*(j%4),y=275+110*Math.floor(j/4);box(x,y,49,84,'#d6eefa',12);if(j<count)box(x+4,y+15,41,65,'#18b6da',9)}
+ center(L('Goal','Objectif','Meta')+'  2 000 ml',533);action('+ 250 ml')
+ }else{
+ box(16,149,328,339,'#fff')
+ for(const [v,col] of [[1,'#def3ed'],[f*.68,green]]){c.beginPath();c.arc(180,311,118,-Math.PI/2,-Math.PI/2+Math.PI*2*v);c.strokeStyle=col;c.lineWidth=21;c.lineCap='round';c.stroke()}
+ center('1 260',316,42);center('kcal',351,20,green)
+ center('1 500 ml   •   6 240 '+L('steps','pas','pasos'),548,22);action(L('My plan','Mon programme','Mi plan'))
+ }
  c.restore()
  box(0,685,360,95,'#fff',0)
- tabs.forEach((s,i)=>{if(i===page)box(5+i*120,698,110,54,'#c8f6e7',27);txt(s,60+i*120,731,17,i===page?green:ink,'center')})
- box(127,766,106,5,ink,3);tex.needsUpdate=true;host.dataset.page=page
+ tabs.forEach((s,j)=>{if(j===(i<4?2:i<8?1:0))box(5+j*120,698,110,54,'#c8f6e7',27);txt(s,60+j*120,731,17,j===(i<4?2:i<8?1:0)?green:ink,'center')})
+ box(127,766,106,5,ink,3);tex.needsUpdate=true
  }
- function tap(e){
- const rect=host.getBoundingClientRect(),ray=new T.Raycaster()
- ray.setFromCamera({x:(e.clientX-rect.left)/rect.width*2-1,y:1-(e.clientY-rect.top)/rect.height*2},cam)
- const r=panel.getBoundingClientRect()
- const uv=renderer?ray.intersectObject(display)[0]?.uv:{x:(e.clientX-r.left)/r.width,y:1-(e.clientY-r.top)/r.height}
- if(uv&&(uv.x<0||uv.x>=1||uv.y<0||uv.y>1))return toggle()
- if(!uv)return toggle()
- const row=780*(1-uv.y)
- if(row>678)go(Math.min(2,Math.floor(uv.x*3)),true)
- else if(row>578){
- if(page===1)go(2,true)
- else{hold=performance.now()+12000;if(page===0)water+=250;else{sets=(sets+1)%4;elapsed=0}tick()}
- }else go((page+1)%3,true)
- }
-
  tex.colorSpace=T.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer?.capabilities.getMaxAnisotropy()||1)
  const display=plate(1.972,4.273,.205,0,.177,new T.MeshBasicMaterial({map:tex}))
  plate(1.98,4.28,.21,0,.18,new T.MeshPhysicalMaterial({transparent:true,opacity:.041,roughness:.1,clearcoat:1}))
  plate(.077,.077,.038,0,.184,black,0,2.026)
- const still=matchMedia('(prefers-reduced-motion: reduce)').matches
- let stopped=still,macro=false,drag=null,angle=0,t=0,last=0,raf=0
- const state=[still?1:.7,still?-.34:-1,0],vel=[0,0,0]
+ let k=0,velocity=0
  function draw(now){
- raf=0;const dt=Math.min(.05,(now-last)/1000);last=now
- if(!stopped)t+=dt;paint(now,dt)
- const targets=[1,macro?0:-.19+angle,macro?1:0]
- let active=false
- targets.forEach((goal,i)=>{
- let e=goal-state[i];vel[i]+=(155*e-18*vel[i])*dt
- if(stopped||Math.abs(e)+Math.abs(vel[i])<.0002){state[i]=goal;vel[i]=0}
- else{state[i]+=vel[i]*dt;active=true}})
- const [scale,y,k]=state
- phone.rotation.set(.115*Math.cos(t*.92)*(1-k),y+.34*Math.sin(t*1.15)*(1-k),(-.08+.106*Math.sin(t*.83))*(1-k))
- phone.scale.setScalar(scale*1.125+1.08*k)
- phone.position.y=.123*Math.sin(t*1.5)*(1-k)-1.6*k
+ raf=0
+ const dt=last?Math.min(.25,(now-last)/1000):0;last=now
+ if(!stopped)t+=dt
+ const i=Math.floor(t/duration)%names.length,u=t/duration%1
+ paint(i,u)
+ const target=still?0:(u>.2&&u<.73?[.77,.6,.48,.54,.86,.66,.9,.46,.58,.68][i]:0)
+ if(!stopped)for(let d=dt;d>0;d-=.012){const h=Math.min(.012,d);velocity+=((target-k)*65-14*velocity)*h;k+=velocity*h}
+ const a=still?0:1-k
+ phone.rotation.set(.092*Math.cos(t*.92)*a,(-.13+.41*Math.sin(t*1.15))*a-.08,(-.055+.11*Math.sin(t*.83))*a)
+ phone.scale.setScalar(1.125+.75*k)
+ phone.position.y=.104*Math.sin(t*1.5)*a-[.12,.72,.05,.56,.40,.06,.40,.04,.1,.42][i]*k
  if(renderer)renderer.render(world,cam)
- else panel.style.transform='translateY('+(-phone.position.y*13-40*k)+'%) rotate('+phone.rotation.z+'rad) scale('+phone.scale.x/1.125+')' 
- if(active||dirty||slide||(!stopped&&!macro))tick()}
+ else panel.style.transform='translateY('+(-phone.position.y*13)+'%) rotate('+phone.rotation.z+'rad) scale('+phone.scale.x/1.125+')'
+ if(!stopped)tick()}
  function tick(){if(!raf)raf=requestAnimationFrame(draw)}
- function start(){
  host.append(renderer?.domElement||panel);host.style.background='none';document.querySelector('#controls').hidden=false
  if(renderer)new ResizeObserver(()=>{const w=Math.min(1220,host.clientWidth*Math.min(devicePixelRatio,2));renderer.setSize(w,w,false);tick()}).observe(host)
- tick()}
- function toggle(){macro=!macro;angle=0;zoom.textContent=macro?'−':'+';zoom.setAttribute('aria-pressed',macro);tick()}
- zoom.onclick=toggle
- function label(){pause.textContent=stopped?'▷':'Ⅱ';pause.setAttribute('aria-label',({fr:['Pause','Reprendre'],es:['Pausa','Reanudar']}[document.documentElement.lang.slice(0,2)]||['Pause','Resume'])[+stopped])}
- label();pause.onclick=()=>{stopped=!stopped;label();tick()}
- for(const [img,file] of [[workout,'exercise'],[food,'oats'],[logo,'icon']]){img.onload=()=>{dirty=true;tick()};img.src='/'+file+'.webp'}
- start()
- host.onpointerdown=e=>{drag=e.clientX;host.setPointerCapture(e.pointerId)}
- host.onpointermove=e=>{if(drag!==null&&!macro){angle=T.MathUtils.clamp((e.clientX-drag)*.009,-.87,1.55);tick()}}
- host.onpointerup=e=>{if(drag!==null&&Math.abs(e.clientX-drag)<6)tap(e);drag=null;angle=0;tick()}
- host.onpointercancel=()=>{drag=null;angle=0;tick()}
- host.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();toggle()}if(e.key==='ArrowRight'||e.key==='ArrowLeft'){go((page+(e.key==='ArrowRight'?1:2))%3,true)}}
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&macro)toggle()})
+ function label(){pause.textContent=stopped?'▷':'Ⅱ';pause.setAttribute('aria-label',stopped?L('Resume','Reprendre','Reanudar'):L('Pause','Pause','Pausa'))}
+ label();pause.onclick=()=>{stopped=!stopped;last=0;label();tick()}
+ for(const file of ['exercise','oats','icon','meal','barcode','lentils','rice','muscles','lift0','lift1','lift2','lift3','lift4']){
+ const img=assets[file]=new Image();img.onload=()=>{dirty=true;tick()};img.src='/'+file+'.webp'}
+ document.addEventListener('visibilitychange',()=>{last=0})
+ tick()
 }
 try{showModel(window.THREE)}catch(error){console.warn(error)}
 function openFeature(){
