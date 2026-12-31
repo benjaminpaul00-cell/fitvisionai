@@ -15,7 +15,7 @@ onmessage=async ({data})=>{
  const decoder=new VideoDecoder({error:fail,output:frame=>{
  const i=count++
  ctx.drawImage(frame,0,0,1280,720);frame.close()
- const job=surface.convertToBlob({type:'image/jpeg',quality:.86}).then(blob=>postMessage({i,blob})).catch(fail)
+ const job=surface.convertToBlob({type:'image/jpeg',quality:.94}).then(blob=>postMessage({i,blob})).catch(fail)
  queue.push(job)
  }})
  decoder.configure({codec:track.codec,codedWidth:track.video.width,codedHeight:track.video.height,description:ds.buffer.slice(8)})
