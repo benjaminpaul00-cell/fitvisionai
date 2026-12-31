@@ -5,8 +5,8 @@ const [plate,film,scene,signA,signB,wall,zone,plans,hero,s1,s2,arrows,dots,modal
 const cards=all('.plan'),elite=cards[2],reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lin=(t,a,b)=>clamp((t-a)/(b-a)),mix=(a,b,t)=>a+(b-a)*t
 const easeOut=x=>1-(1-x)**3,easeIn=x=>x**3,easeIO=x=>x<.5?4*x**3:1-(-2*x+2)**3/2
-function show(el,op,tr,blur=0){
- Object.assign(el.style,{opacity:op,visibility:op<.01?'hidden':'visible',transform:tr,filter:blur>.01?'blur('+blur+'px)':'none'})
+function show(el,op,tr){
+ Object.assign(el.style,{opacity:op,visibility:op<.01?'hidden':'visible',transform:tr,filter:'none'})
 }
 let S,VW,VX0,narrow,tight,target=0,p=0,T=0,turn=0,slideMix=0,slideManual=null
 const fx=(x,w,pad=24)=>Math.min(Math.max(x,VX0+pad),VX0+VW-w-pad)
@@ -18,7 +18,7 @@ function resize(){
 function placeSign(el,q,yoff,base,fade){
  const s=1/Math.max(.06,1-q),x=800+turn*900,y=455+yoff*s
  el.style.fontSize=base+'px'
- show(el,clamp(fade)*(1-lin(s,5.5,9)),'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+s+')',Math.max(0,s-2.6)*1.6/s)
+ show(el,clamp(fade)*(1-lin(s,5.5,9)),'translate('+x+'px,'+y+'px) translate(-50%,-50%) scale('+s+')')
 }
 const studio=$('#studio'),room=$('#room'),pair=$('#pair')
 function compose(){
@@ -26,14 +26,14 @@ function compose(){
 
  sections.forEach((b,i)=>b.classList.toggle('active',T>3.5&&i===(T<6.15?0:T<7.85?1:T<9.32?2:3)))
  const fade=easeIn(lin(T,.1,1.35))
- show(hero,1-fade,'translateY('+fade*90+'px) scale('+(1+fade*.16)+')',fade*8)
+ show(hero,1-fade,'translateY('+fade*90+'px) scale('+(1+fade*.16)+')')
  turn=easeIO(lin(T,2.8,4.3))
  placeSign(signA,easeIn(lin(T,0,1.65))*.93,-70,34,1)
  placeSign(signB,mix(-1.4,.93,easeIn(lin(T,1.5,3.4))),-60,30,lin(T,1.5,1.9))
  const wi=easeOut(lin(T,3.3,4.2)),wo=easeIn(lin(T,6,6.6))
- show(wall,wi*(1-wo)*.92,'translate('+(fx(1040,wall.offsetWidth)-wo*420+(1-wi)*260)+'px,175px) perspective(900px) rotateY(-10deg)',(1-wi)*6+wo*8)
+ show(wall,wi*(1-wo)*.92,'translate('+(fx(1040,wall.offsetWidth)-wo*420+(1-wi)*260)+'px,175px) perspective(900px) rotateY(-10deg)')
  const zi=easeOut(lin(T,3.95,4.3)),zo=lin(T,5.95,6.3),z=zi*(1-zo)
- show(zone,z,'translate('+(fx(170,330)-zo*160)+'px,'+(narrow?390:330)+'px) perspective(1000px) rotateY(16deg) scale('+(.94+.06*zi)+')',(1-zi)*10+zo*12)
+ show(zone,z,'translate('+(fx(170,330)-zo*160)+'px,'+(narrow?390:330)+'px) perspective(1000px) rotateY(16deg) scale('+(.94+.06*zi)+')')
  zone.style.pointerEvents=z>.5?'auto':'none';zone.inert=z<=.5
  if(z<=.5)zone.classList.remove('open')
  const out=easeIn(lin(T,7.35,7.95)),pw=tight?440:692,fit=Math.min(1,(VW-100)/pw)
@@ -43,7 +43,7 @@ function compose(){
  if(!live)cards.forEach(c=>c.classList.remove('lift','front'))
  cards.forEach((card,i)=>{
  const start=[6.15,6.35,6.75][i],k=easeOut(lin(T,start,start+.3))
- show(card,k*(1-lin(T,7.6,7.95)),'perspective(1200px) rotateY(-16deg) translateY('+((1-k)*30)+'px) scale('+[.78,.89,1][i]+')',(1-k)*12)
+ show(card,k*(1-lin(T,7.6,7.95)),'perspective(1200px) rotateY(-16deg) translateY('+((1-k)*30)+'px) scale('+[.78,.89,1][i]+')')
  })
  const smooth=x=>x*x*(3-2*x)
  const arrival=smooth(lin(T,7.36,8.68)),exit=smooth(lin(T,8.91,9.75))
@@ -109,10 +109,14 @@ function paint(){
  bitmap(a);bitmap(b)
  for(let j=-2;j<=6;j++)bitmap(a+j*dir)
  if(!cache.has(a)){if(!frames[a])preview();return}
- const alpha=cache.has(b)?x-a:0,id=a+':'+alpha.toFixed(4)
+ // Narrow the crossfade during motion and settle on one sharp frame.
+ const fraction=x-a
+ const blend=lin(fraction,.23,.77)
+ const alpha=!cache.has(b)?0:p===target?Math.round(fraction):blend*blend*(3-2*blend)
+ const id=a+':'+alpha.toFixed(4)
  if(id===key)return
- key=id;ctx.drawImage(cache.get(a),0,0)
- if(alpha){ctx.globalAlpha=alpha;ctx.drawImage(cache.get(b),0,0);ctx.globalAlpha=1}
+ key=id;ctx.drawImage(cache.get(alpha===1?b:a),0,0)
+ if(alpha>0&&alpha<1){ctx.globalAlpha=alpha;ctx.drawImage(cache.get(b),0,0);ctx.globalAlpha=1}
  if(first){first=false;film.style.opacity=1;if(reduced.matches)plate.hidden=true;else film.ontransitionend=()=>plate.hidden=true}
 }
 let raf=0,last=0,layout=true
@@ -182,7 +186,7 @@ addEventListener('hashchange',anchors);anchors()
 async function decode(){
  if(!window.VideoDecoder||!window.OffscreenCanvas||!window.createImageBitmap)return
  const lib='mp4.js',buf=await (await fetch('/copperline/film.mp4')).arrayBuffer()
- const worker=new Worker('/copperline/worker.js')
+ const worker=new Worker('/copperline/worker.js?v=94')
  function finish(){worker.terminate()}
  worker.onerror=finish
  worker.onmessage=({data:d})=>{
