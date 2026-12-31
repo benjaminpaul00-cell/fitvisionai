@@ -352,7 +352,10 @@ function showModel(T){
 }
 
 
-all('.stores button').forEach(button=>{
+all('.stores .play-store').forEach(button=>{
+ button.onclick=()=>window.location.assign('https://play.google.com/store/apps/details?id=com.androidbmw.fitvision_ai')
+})
+all('.stores .ios-store').forEach(button=>{
  button.onclick=()=>{
   const label=button.querySelector('span')
   label.textContent='Coming soon'
